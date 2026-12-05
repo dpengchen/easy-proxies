@@ -2,16 +2,12 @@ package monitor
 
 import (
 	"context"
-	"crypto/rand"
-	"crypto/subtle"
 	"embed"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
 	"log"
-	mathrand "math/rand"
 	"net"
 	"net/http"
 	"net/http/pprof"
@@ -44,6 +40,7 @@ var assetContentTypes = map[string]string{
 // Session represents a user session with expiration.
 type Session struct {
 	Token     string
+	Username  string
 	CreatedAt time.Time
 	ExpiresAt time.Time
 }
@@ -97,10 +94,14 @@ type Server struct {
 	srv    *http.Server
 	logger *log.Logger
 
-	// Session management
-	sessionMu  sync.RWMutex
-	sessions   map[string]*Session
-	sessionTTL time.Duration
+	// Session & login rate-limit management
+	sessionMu         sync.RWMutex
+	sessions          map[string]*Session
+	sessionTTL        time.Duration
+	loginMu           sync.Mutex
+	loginAttempts     map[string]*loginAttemptState
+	nowFn             func() time.Time
+	disableLoginDelay bool
 
 	// Concurrency control
 	probeSem   *semaphore.Weighted
@@ -134,13 +135,21 @@ func NewServer(cfg Config, mgr *Manager, logger *log.Logger) *Server {
 		maxConcurrentProbes = 10
 	}
 
+	if err := normalizeMonitorAuthConfig(&cfg); err != nil {
+		logger.Printf("⚠️ 管理认证配置无效，将要求重新初始化: %v", err)
+		cfg.Username = ""
+		cfg.Password = ""
+		cfg.PasswordHash = ""
+	}
+
 	lifecycleCtx, lifecycleCancel := context.WithCancel(context.Background())
 	s := &Server{
 		cfg:             cfg,
 		mgr:             mgr,
 		logger:          logger,
 		sessions:        make(map[string]*Session),
-		sessionTTL:      24 * time.Hour,
+		sessionTTL:      defaultSessionTTL,
+		loginAttempts:   make(map[string]*loginAttemptState),
 		probeSem:        semaphore.NewWeighted(maxConcurrentProbes),
 		lifecycleCancel: lifecycleCancel,
 		cleanupDone:     make(chan struct{}),
@@ -155,7 +164,11 @@ func NewServer(cfg Config, mgr *Manager, logger *log.Logger) *Server {
 	mux.HandleFunc("/assets/", s.handleAsset)
 	mux.HandleFunc("/logo.png", s.handleLogo)
 	mux.HandleFunc("/favicon.svg", s.handleFavicon)
+	mux.HandleFunc("/api/auth/status", s.handleAuthStatus)
+	mux.HandleFunc("/api/auth/setup", s.handleAuthSetup)
 	mux.HandleFunc("/api/auth", s.handleAuth)
+	mux.HandleFunc("/api/auth/logout", s.handleAuthLogout)
+	mux.HandleFunc("/api/auth/credentials", s.withAuth(s.handleAuthCredentials))
 	mux.HandleFunc("/api/settings", s.withAuth(s.handleSettings))
 	mux.HandleFunc("/api/nodes", s.withAuth(s.handleNodes))
 	mux.HandleFunc("/api/nodes/config", s.withAuth(s.handleConfigNodes))
@@ -288,6 +301,22 @@ func (s *Server) SetConfig(cfg *config.Config) {
 		s.cfg.ExternalIP = cfg.ExternalIP
 		s.cfg.ProbeTarget = cfg.Management.ProbeTarget
 		s.cfg.SkipCertVerify = cfg.SkipCertVerify
+		// Sync or preserve management credentials across reloads.
+		if cfg.Management.HasCredentials() {
+			mgmt := cfg.Management
+			if _, _, err := mgmt.NormalizeAuth(); err == nil {
+				s.cfg.Username = mgmt.Username
+				s.cfg.Password = ""
+				s.cfg.PasswordHash = mgmt.PasswordHash
+				cfg.Management.Username = mgmt.Username
+				cfg.Management.Password = ""
+				cfg.Management.PasswordHash = mgmt.PasswordHash
+			}
+		} else if s.cfg.Username != "" && s.cfg.PasswordHash != "" {
+			cfg.Management.Username = s.cfg.Username
+			cfg.Management.Password = ""
+			cfg.Management.PasswordHash = s.cfg.PasswordHash
+		}
 		// Sync proxy credentials based on mode
 		if cfg.Mode == "multi-port" || cfg.Mode == "hybrid" {
 			s.cfg.ProxyUsername = cfg.MultiPort.Username
@@ -792,96 +821,6 @@ func writeJSON(w http.ResponseWriter, payload any) {
 	_ = json.NewEncoder(w).Encode(payload)
 }
 
-// withAuth 认证中间件，如果配置了密码则需要验证
-func (s *Server) withAuth(next http.HandlerFunc) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		// 如果没有配置密码，直接放行
-		if s.cfg.Password == "" {
-			next(w, r)
-			return
-		}
-
-		// 检查 Cookie 中的 session token
-		cookie, err := r.Cookie("session_token")
-		if err == nil && s.validateSession(cookie.Value) {
-			next(w, r)
-			return
-		}
-
-		// 检查 Authorization header (Bearer token)
-		authHeader := r.Header.Get("Authorization")
-		if authHeader != "" {
-			token := strings.TrimPrefix(authHeader, "Bearer ")
-			if s.validateSession(token) {
-				next(w, r)
-				return
-			}
-		}
-
-		// 未授权
-		w.WriteHeader(http.StatusUnauthorized)
-		writeJSON(w, map[string]any{"error": "未授权，请先登录"})
-	}
-}
-
-// handleAuth 处理登录认证
-func (s *Server) handleAuth(w http.ResponseWriter, r *http.Request) {
-	// 如果没有配置密码，直接返回成功（不需要token）
-	if s.cfg.Password == "" {
-		writeJSON(w, map[string]any{"message": "无需密码", "no_password": true})
-		return
-	}
-
-	if r.Method != http.MethodPost {
-		w.WriteHeader(http.StatusMethodNotAllowed)
-		return
-	}
-
-	var req struct {
-		Password string `json:"password"`
-	}
-
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		w.WriteHeader(http.StatusBadRequest)
-		writeJSON(w, map[string]any{"error": "请求格式错误"})
-		return
-	}
-
-	// 使用 constant-time 比较防止时序攻击
-	if !secureCompareStrings(req.Password, s.cfg.Password) {
-		// 添加随机延迟防止暴力破解
-		time.Sleep(time.Duration(100+mathrand.Intn(200)) * time.Millisecond)
-		w.WriteHeader(http.StatusUnauthorized)
-		writeJSON(w, map[string]any{"error": "密码错误"})
-		return
-	}
-
-	// 创建新会话
-	session, err := s.createSession()
-	if err != nil {
-		s.logger.Printf("Failed to create session: %v", err)
-		w.WriteHeader(http.StatusInternalServerError)
-		writeJSON(w, map[string]any{"error": "服务器错误"})
-		return
-	}
-
-	// 设置 HttpOnly Cookie
-	http.SetCookie(w, &http.Cookie{
-		Name:     "session_token",
-		Value:    session.Token,
-		Path:     "/",
-		HttpOnly: true,
-		Secure:   false, // 生产环境应启用 HTTPS 并设为 true
-		SameSite: http.SameSiteStrictMode,
-		MaxAge:   int(s.sessionTTL.Seconds()),
-	})
-
-	writeJSON(w, map[string]any{
-		"message": "登录成功",
-		"token":   session.Token,
-	})
-}
-
 // handleExport 导出所有可用代理池节点的代理 URI，每行一个。
 // query 参数:
 //   - scheme=http   (默认)
@@ -1094,7 +1033,7 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 			}
 			resp["management"] = map[string]any{
 				"listen":   cfg.Management.Listen,
-				"password": cfg.Management.Password,
+				"username": cfg.Management.Username,
 			}
 			resp["geoip"] = map[string]any{
 				"enabled":              cfg.GeoIP.Enabled,
@@ -1131,8 +1070,7 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 				RotationInterval  string `json:"rotation_interval"`
 			} `json:"pool,omitempty"`
 			Management *struct {
-				Listen   string `json:"listen"`
-				Password string `json:"password"`
+				Listen string `json:"listen"`
 			} `json:"management,omitempty"`
 			Log *struct {
 				Output     string `json:"output"`
@@ -1210,7 +1148,6 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 			}
 			if req.Management != nil {
 				s.cfgSrc.Management.Listen = req.Management.Listen
-				s.cfgSrc.Management.Password = req.Management.Password
 			}
 			if req.GeoIP != nil {
 				s.cfgSrc.GeoIP.DatabasePath = req.GeoIP.DatabasePath
@@ -1735,85 +1672,4 @@ func (s *Server) handleLogsClear(w http.ResponseWriter, r *http.Request) {
 		_ = os.WriteFile(s.cfgSrc.Log.File, nil, 0644)
 	}
 	writeJSON(w, map[string]string{"status": "ok"})
-}
-
-// Session management functions
-
-// generateSessionToken creates a cryptographically secure random token.
-func (s *Server) generateSessionToken() (string, error) {
-	tokenBytes := make([]byte, 32)
-	if _, err := rand.Read(tokenBytes); err != nil {
-		return "", fmt.Errorf("failed to generate session token: %w", err)
-	}
-	return hex.EncodeToString(tokenBytes), nil
-}
-
-// createSession creates a new session with expiration.
-func (s *Server) createSession() (*Session, error) {
-	token, err := s.generateSessionToken()
-	if err != nil {
-		return nil, err
-	}
-
-	now := time.Now()
-	session := &Session{
-		Token:     token,
-		CreatedAt: now,
-		ExpiresAt: now.Add(s.sessionTTL),
-	}
-
-	s.sessionMu.Lock()
-	s.sessions[token] = session
-	s.sessionMu.Unlock()
-
-	return session, nil
-}
-
-// validateSession checks if a session token is valid and not expired.
-func (s *Server) validateSession(token string) bool {
-	s.sessionMu.RLock()
-	session, exists := s.sessions[token]
-	s.sessionMu.RUnlock()
-
-	if !exists {
-		return false
-	}
-
-	// Check if expired
-	if time.Now().After(session.ExpiresAt) {
-		s.sessionMu.Lock()
-		delete(s.sessions, token)
-		s.sessionMu.Unlock()
-		return false
-	}
-
-	return true
-}
-
-// cleanupExpiredSessions periodically removes expired sessions.
-func (s *Server) cleanupExpiredSessions(ctx context.Context) {
-	defer close(s.cleanupDone)
-	ticker := time.NewTicker(1 * time.Hour)
-	defer ticker.Stop()
-
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-ticker.C:
-		}
-		now := time.Now()
-		s.sessionMu.Lock()
-		for token, session := range s.sessions {
-			if now.After(session.ExpiresAt) {
-				delete(s.sessions, token)
-			}
-		}
-		s.sessionMu.Unlock()
-	}
-}
-
-// secureCompareStrings performs constant-time string comparison to prevent timing attacks.
-func secureCompareStrings(a, b string) bool {
-	return subtle.ConstantTimeCompare([]byte(a), []byte(b)) == 1
 }

@@ -24,7 +24,7 @@
 <script src="/assets/js/data-transfer.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </head>
-<body>
+<body class="auth-locked">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
   <symbol id="i-import" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
@@ -50,6 +50,7 @@
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
 </svg>
 <div class="app" id="app">
   <aside class="side">
@@ -69,6 +70,7 @@
         <div id="globalRefreshStatus" class="global-refresh-slot"></div>
         <button class="icon-btn" id="topRefresh" type="button" onclick="refreshCurrentPage()" title="刷新数据" aria-label="刷新数据"><svg class="icon"><use href="#i-refresh"/></svg></button>
         <a class="icon-btn" href="https://github.com/daimon3332/easy-proxies" target="_blank" rel="noopener noreferrer" title="打开 GitHub 仓库" aria-label="打开 Easy Proxies GitHub 仓库"><svg class="icon"><use href="#i-github"/></svg></a>
+        <span class="user-pill" id="authUserBadge" hidden></span>
         <button class="icon-btn" id="logoutButton" type="button" onclick="logout()" title="退出登录" aria-label="退出登录" hidden><svg class="icon"><use href="#i-logout"/></svg></button>
       </div>
     </header>
@@ -76,15 +78,43 @@
   </main>
 </div>
 
-<div class="modal" id="authModal">
-  <form class="dialog auth-dialog" onsubmit="login(event)">
-    <div class="logo" aria-hidden="true"></div>
-    <h2>登录 Easy Proxies</h2>
-    <div class="field"><label for="password">管理密码</label><input id="password" type="password" autocomplete="current-password"></div>
-    <p class="status" id="authStatus" aria-live="polite"></p>
-    <button class="btn primary block" type="submit">进入管理</button>
-  </form>
-</div>
+<section class="auth-screen" id="authScreen" aria-label="管理身份验证">
+  <div class="auth-card">
+    <div class="auth-loading" id="authLoading">
+      <div class="logo" aria-hidden="true"></div>
+      <strong>Easy Proxies</strong>
+      <p class="muted">正在检查管理登录状态...</p>
+    </div>
+    <form class="auth-form" id="setupForm" onsubmit="submitSetup(event)" hidden>
+      <div class="auth-head">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h2>初始化管理员账号</h2>
+          <p class="muted">首次使用请先创建管理员账号和密码，完成后即可进入管理后台。</p>
+        </div>
+      </div>
+      <div class="field"><label for="setupUsername">管理员账号</label><input id="setupUsername" type="text" autocomplete="username" maxlength="64" placeholder="例如：admin" required></div>
+      <div class="field"><label for="setupPassword">管理员密码</label><input id="setupPassword" type="password" autocomplete="new-password" minlength="6" maxlength="72" placeholder="至少 6 位字符" required></div>
+      <div class="field"><label for="setupConfirmPassword">确认密码</label><input id="setupConfirmPassword" type="password" autocomplete="new-password" minlength="6" maxlength="72" placeholder="再次输入密码" required></div>
+      <p class="status" id="setupStatus" aria-live="polite"></p>
+      <button class="btn primary block" id="setupSubmit" type="submit">创建账号并进入管理</button>
+    </form>
+    <form class="auth-form" id="loginForm" onsubmit="login(event)" hidden>
+      <div class="auth-head">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h2>登录 Easy Proxies</h2>
+          <p class="muted">请输入管理员账号和密码以进入管理后台。</p>
+        </div>
+      </div>
+      <div class="field"><label for="loginUsername">管理员账号</label><input id="loginUsername" type="text" autocomplete="username" maxlength="64" placeholder="输入管理员账号" required></div>
+      <div class="field"><label for="loginPassword">管理密码</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="输入管理密码" required></div>
+      <label class="inline-check"><input id="loginRemember" type="checkbox"><span>记住登录状态（7 天）</span></label>
+      <p class="status" id="authStatus" aria-live="polite"></p>
+      <button class="btn primary block" id="loginSubmit" type="submit">登录进入管理</button>
+    </form>
+  </div>
+</section>
 <div class="modal" id="resultModal">
   <div class="dialog" id="resultDialog"></div>
 </div>

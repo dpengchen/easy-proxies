@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"fmt"
+	"log"
 	"os/signal"
 	"path/filepath"
 	"syscall"
@@ -22,6 +23,24 @@ func Run(ctx context.Context, cfg *config.Config) error {
 	ctx, stopSignals := signal.NotifyContext(ctx, syscall.SIGINT, syscall.SIGTERM)
 	defer stopSignals()
 	startupStarted := time.Now()
+	// Normalize/migrate management credentials (plaintext -> bcrypt hash, legacy password -> admin)
+	migrated, legacyDefaultUser, err := cfg.Management.NormalizeAuth()
+	if err != nil {
+		return fmt.Errorf("normalize management auth: %w", err)
+	}
+	if migrated {
+		if legacyDefaultUser {
+			log.Printf("⚠️ 检测到旧版 management.password 配置，已自动迁移为管理员账号 %q 并转换为安全哈希存储", cfg.Management.Username)
+		} else {
+			log.Printf("🔐 已将配置中的 management.password 转换为安全哈希存储（管理员账号: %s）", cfg.Management.Username)
+		}
+		if cfg.FilePath() != "" {
+			if saveErr := cfg.SaveSettings(); saveErr != nil {
+				log.Printf("⚠️ 保存迁移后的管理密码哈希失败（将仅在本次运行内存中生效）: %v", saveErr)
+			}
+		}
+	}
+
 	// Build monitor config
 	proxyUsername := cfg.Listener.Username
 	proxyPassword := cfg.Listener.Password
@@ -34,7 +53,9 @@ func Run(ctx context.Context, cfg *config.Config) error {
 		Enabled:       cfg.ManagementEnabled(),
 		Listen:        cfg.Management.Listen,
 		ProbeTarget:   cfg.Management.ProbeTarget,
+		Username:      cfg.Management.Username,
 		Password:      cfg.Management.Password,
+		PasswordHash:  cfg.Management.PasswordHash,
 		ProxyUsername: proxyUsername,
 		ProxyPassword: proxyPassword,
 		ExternalIP:    cfg.ExternalIP,

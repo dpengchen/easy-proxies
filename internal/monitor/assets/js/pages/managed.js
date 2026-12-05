@@ -46,6 +46,7 @@ function setAutoProbe(kind,key,value){
 }
 function setupAutoProbe(kind){
   if(S.autoTimers[kind]){clearInterval(S.autoTimers[kind]);S.autoTimers[kind]=null}
+  if(!S.authenticated)return;
   const cfg=autoProbeConfig(kind);
   if(!cfg.enabled)return;
   S.autoTimers[kind]=setInterval(()=>runAutoProbe(kind,false),cfg.seconds*1000);

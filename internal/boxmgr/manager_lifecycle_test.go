@@ -2,6 +2,7 @@ package boxmgr
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net"
@@ -29,17 +30,37 @@ func (m shutdownNodeManager) ListConfigNodes(ctx context.Context) ([]config.Node
 
 func TestCloseDrainsHandlerWithoutHoldingManagerLock(t *testing.T) {
 	address := net.JoinHostPort("127.0.0.1", fmt.Sprint(freePort(t)))
-	mgr := New(&config.Config{}, monitor.Config{Enabled: true, Listen: address})
+	mgr := New(&config.Config{}, monitor.Config{Enabled: true, Listen: address, Username: "admin", Password: "secret123"})
 	if err := mgr.EnsureMonitor(context.Background()); err != nil {
 		t.Fatal(err)
 	}
 	defer mgr.Close()
+	loginResp, err := http.Post("http://"+address+"/api/auth", "application/json", strings.NewReader(`{"username":"admin","password":"secret123"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var authPayload struct {
+		Token string `json:"token"`
+	}
+	if err := json.NewDecoder(loginResp.Body).Decode(&authPayload); err != nil {
+		_ = loginResp.Body.Close()
+		t.Fatal(err)
+	}
+	_ = loginResp.Body.Close()
+	if loginResp.StatusCode != http.StatusOK || authPayload.Token == "" {
+		t.Fatalf("login failed: status=%d token=%q", loginResp.StatusCode, authPayload.Token)
+	}
 	started := make(chan struct{})
 	mgr.MonitorServer().SetNodeManager(shutdownNodeManager{mgr, started})
 	requestDone := make(chan struct{})
 	go func() {
 		defer close(requestDone)
-		resp, err := http.Get("http://" + address + "/api/nodes/config")
+		req, err := http.NewRequest(http.MethodGet, "http://"+address+"/api/nodes/config", nil)
+		if err != nil {
+			return
+		}
+		req.Header.Set("Authorization", "Bearer "+authPayload.Token)
+		resp, err := http.DefaultClient.Do(req)
 		if err == nil {
 			_ = resp.Body.Close()
 		}

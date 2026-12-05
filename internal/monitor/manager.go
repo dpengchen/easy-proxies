@@ -21,7 +21,9 @@ type Config struct {
 	Enabled        bool
 	Listen         string
 	ProbeTarget    string
-	Password       string
+	Username       string
+	Password       string // 兼容明文初始化（NewServer 会自动转为 bcrypt 哈希）
+	PasswordHash   string
 	ProxyUsername  string // 代理池的用户名（用于导出）
 	ProxyPassword  string // 代理池的密码（用于导出）
 	ExternalIP     string // 外部 IP 地址，用于导出时替换 0.0.0.0

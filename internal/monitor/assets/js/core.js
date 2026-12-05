@@ -23,6 +23,10 @@ const initialConnectivityTimeout=parseConnectivityTimeout(localStorage.getItem(C
 const initialConnectivityTimeoutSeconds=initialConnectivityTimeout.error?CONNECTIVITY_DEFAULT_TIMEOUT_SECONDS:initialConnectivityTimeout.seconds;
 const S={
   token:localStorage.getItem('easy_proxies_token')||'',
+  authenticated:false,
+  initialized:true,
+  username:'',
+  authMode:'loading',
   page:'dashboard',
   diagnostics:null,
   subStatus:null,
@@ -162,10 +166,12 @@ async function api(path,opt={}){
   if(typeof data==='string'&&data.trim().startsWith('{')){try{data=JSON.parse(data)}catch(e){}}
   const message=typeof data==='string'?data:(data&&data.error);
   if(res.status===401){
-    qs('#authModal').classList.add('show');
-    const err=new Error(message||'未授权');err.status=res.status;throw err;
+    if(path!=='/api/auth'&&path!=='/api/auth/setup'){
+      enterAuthGate(data?.setup_required?'setup':'login',message||'登录状态已失效，请重新登录');
+    }
+    const err=new Error(message||'未授权');err.status=res.status;err.data=data;throw err;
   }
-  if(!res.ok){const err=new Error(message||res.statusText);err.status=res.status;throw err}
+  if(!res.ok){const err=new Error(message||res.statusText);err.status=res.status;err.data=data;throw err}
   return data;
 }
 function jobEventValue(event){return event?.kind==='test'?event.test:event?.kind==='refresh'?event.refresh:event?.kind==='connectivity'?event.connectivity:null}
@@ -225,34 +231,139 @@ async function readJobEventStream(response,signal){
   }
 }
 function startJobEventStream(force=false){
+  if(!S.authenticated)return;
   if(force&&S.jobStreamAbort){S.jobStreamAbort.abort();S.jobStreamTask=null}
   if(S.jobStreamTask)return;
   const controller=new AbortController();S.jobStreamAbort=controller;
   S.jobStreamTask=(async()=>{
     let failures=0;
-    while(!controller.signal.aborted){
+    while(!controller.signal.aborted&&S.authenticated){
       try{
         const headers=S.token?{Authorization:'Bearer '+S.token}:{};
         const response=await fetch('/api/job-events',{headers,signal:controller.signal});
+        if(response.status===401){
+          const data=await response.json().catch(()=>({}));
+          enterAuthGate(data?.setup_required?'setup':'login',data?.error||'登录状态已失效，请重新登录');
+          break;
+        }
         if(!response.ok)throw new Error(`进度流连接失败: ${response.status}`);
         failures=0;S.jobStreamConnected=true;await readJobEventStream(response,controller.signal);
-      }catch(err){if(controller.signal.aborted)break;failures++}
+      }catch(err){if(controller.signal.aborted||!S.authenticated)break;failures++}
       S.jobStreamConnected=false;wakeJobEventWaiters();
-      if(!controller.signal.aborted)await new Promise(resolve=>setTimeout(resolve,Math.min(5000,500*Math.pow(2,Math.min(failures,3)))));
+      if(!controller.signal.aborted&&S.authenticated)await new Promise(resolve=>setTimeout(resolve,Math.min(5000,500*Math.pow(2,Math.min(failures,3)))));
     }
   })().finally(()=>{if(S.jobStreamAbort===controller){S.jobStreamAbort=null;S.jobStreamTask=null}});
 }
+function setAuthStatus(id,msg,ok=false){
+  const el=qs(id);if(!el)return;
+  el.textContent=msg||'';
+  el.classList.toggle('ok',!!ok);
+}
+function setAuthView(mode,message='',prefillUsername='',ok=false){
+  S.authMode=mode;
+  document.body.classList.add('auth-locked');
+  const loading=qs('#authLoading'),setup=qs('#setupForm'),loginForm=qs('#loginForm');
+  if(loading)loading.hidden=mode!=='loading';
+  if(setup)setup.hidden=mode!=='setup';
+  if(loginForm)loginForm.hidden=mode!=='login';
+  if(mode==='setup'){
+    document.title='初始化管理员 · Easy Proxies';
+    setAuthStatus('#setupStatus',message,ok);
+    setAuthStatus('#authStatus','');
+    if(prefillUsername&&qs('#setupUsername'))qs('#setupUsername').value=prefillUsername;
+    if(qs('#setupPassword'))qs('#setupPassword').value='';
+    if(qs('#setupConfirmPassword'))qs('#setupConfirmPassword').value='';
+    requestAnimationFrame(()=>qs('#setupUsername')?.focus());
+  }else if(mode==='login'){
+    document.title='登录 · Easy Proxies';
+    setAuthStatus('#authStatus',message,ok);
+    setAuthStatus('#setupStatus','');
+    if(prefillUsername&&qs('#loginUsername'))qs('#loginUsername').value=prefillUsername;
+    if(qs('#loginPassword'))qs('#loginPassword').value='';
+    requestAnimationFrame(()=>(qs('#loginUsername')?.value?qs('#loginPassword'):qs('#loginUsername'))?.focus());
+  }else{
+    document.title='Easy Proxies';
+  }
+}
+function enterAuthGate(mode='login',message='',prefillUsername='',ok=false){
+  S.authenticated=false;
+  S.username='';
+  S.token='';
+  localStorage.removeItem('easy_proxies_token');
+  if(typeof releasePageResources==='function')releasePageResources();
+  else{
+    S.pageController?.abort();
+    S.jobStreamAbort?.abort();
+    for(const timer of Object.values(S.autoTimers))if(timer)clearInterval(timer);
+    S.autoTimers={};
+  }
+  S.jobStreamConnected=false;
+  qs('#resultModal')?.classList.remove('show','refresh-modal');
+  qs('#chainProfileModal')?.classList.remove('show');
+  const view=qs('#view');if(view)view.innerHTML='';
+  const side=qs('#sideStatus');if(side)side.innerHTML='';
+  syncLogoutButton();
+  setAuthView(mode,message,prefillUsername,ok);
+}
+async function enterAuthenticatedApp(username='',token=''){
+  S.authenticated=true;
+  S.initialized=true;
+  S.username=String(username||'').trim();
+  if(token){
+    S.token=token;
+    localStorage.setItem('easy_proxies_token',token);
+  }
+  document.body.classList.remove('auth-locked');
+  syncLogoutButton();
+  renderNav();
+  startJobEventStream(true);
+  if(typeof setupAllAutoProbe==='function')setupAllAutoProbe();
+  await go(pageFromHash(),true);
+}
+async function submitSetup(e){
+  e.preventDefault();
+  const username=qs('#setupUsername')?.value.trim()||'';
+  const password=qs('#setupPassword')?.value||'';
+  const confirmPassword=qs('#setupConfirmPassword')?.value||'';
+  if(!username){setAuthStatus('#setupStatus','请输入管理员账号');return}
+  if(password.length<6){setAuthStatus('#setupStatus','密码长度至少为 6 位');return}
+  if(password!==confirmPassword){setAuthStatus('#setupStatus','两次输入的密码不一致');return}
+  const btn=qs('#setupSubmit');if(btn)btn.disabled=true;
+  setAuthStatus('#setupStatus','');
+  try{
+    const data=await api('/api/auth/setup',{method:'POST',body:JSON.stringify({username,password,confirm_password:confirmPassword})});
+    if(qs('#setupPassword'))qs('#setupPassword').value='';
+    if(qs('#setupConfirmPassword'))qs('#setupConfirmPassword').value='';
+    await enterAuthenticatedApp(data.username||username,data.token||'');
+    toast('管理员账号已创建');
+  }catch(err){
+    if(err.status===409){
+      enterAuthGate('login',err.message||'管理员账号已初始化，请直接登录',username);
+      return;
+    }
+    setAuthStatus('#setupStatus',err.message);
+  }finally{if(btn)btn.disabled=false}
+}
 async function login(e){
   e.preventDefault();
+  const username=qs('#loginUsername')?.value.trim()||'';
+  const password=qs('#loginPassword')?.value||'';
+  const remember=!!qs('#loginRemember')?.checked;
+  if(!username){setAuthStatus('#authStatus','请输入管理员账号');return}
+  if(!password){setAuthStatus('#authStatus','请输入管理密码');return}
+  const btn=qs('#loginSubmit');if(btn)btn.disabled=true;
+  setAuthStatus('#authStatus','');
   try{
-    const data=await api('/api/auth',{method:'POST',body:JSON.stringify({password:qs('#password').value})});
-    S.token=data.token||'';
-    if(S.token)localStorage.setItem('easy_proxies_token',S.token);
-    qs('#authModal').classList.remove('show');
-    syncLogoutButton();
-    startJobEventStream(true);
-    await refresh();
-  }catch(err){setStatus('#authStatus',err.message)}
+    const data=await api('/api/auth',{method:'POST',body:JSON.stringify({username,password,remember})});
+    if(qs('#loginPassword'))qs('#loginPassword').value='';
+    await enterAuthenticatedApp(data.username||username,data.token||'');
+  }catch(err){
+    if(err.data?.setup_required){
+      enterAuthGate('setup',err.message);
+      return;
+    }
+    setAuthStatus('#authStatus',err.message);
+  }finally{if(btn)btn.disabled=false}
 }
 function renderNav(){
   let group='';
@@ -266,19 +377,30 @@ function toggleSidebar(){
   const collapsed=qs('#app').classList.toggle('collapsed');
   localStorage.setItem('easy_proxies_sidebar_collapsed',collapsed?'1':'0');
 }
-function syncLogoutButton(){const button=qs('#logoutButton');if(button)button.hidden=!S.token}
-function logout(){
-  S.token='';localStorage.removeItem('easy_proxies_token');syncLogoutButton();
-  S.jobStreamAbort?.abort();
-  qs('#password').value='';setStatus('#authStatus','');
-  qs('#authModal').classList.add('show');
-  requestAnimationFrame(()=>qs('#password')?.focus());
+function syncLogoutButton(){
+  const button=qs('#logoutButton');
+  if(button)button.hidden=!S.authenticated;
+  const badge=qs('#authUserBadge');
+  if(badge){
+    badge.hidden=!S.authenticated||!S.username;
+    if(!badge.hidden){
+      badge.innerHTML=`${icon('user','sm')}<span>${esc(S.username)}</span>`;
+      badge.title=`当前管理员：${S.username}`;
+    }
+  }
+}
+async function logout(){
+  const headers=S.token?{Authorization:'Bearer '+S.token}:{};
+  try{await fetch('/api/auth/logout',{method:'POST',headers})}catch(e){}
+  const lastUser=S.username;
+  enterAuthGate('login','',lastUser);
 }
 async function refreshCurrentPage(){
   const button=qs('#topRefresh');button?.classList.add('spinning');
   try{S.shellStatusAt=0;await refresh()}finally{button?.classList.remove('spinning')}
 }
 async function updateShellStatus(force=false){
+  if(!S.authenticated)return;
   if(!force&&Date.now()-S.shellStatusAt<15000){renderSideStatus();return}
   S.shellStatusAt=Date.now();
   const [summary,diagnostics]=await Promise.all([api('/api/ui/summary').catch(()=>null),api('/api/diagnostics').catch(()=>null)]);
@@ -301,6 +423,7 @@ function pageFromHash(){
   return pages.some(item=>item[0]===page)?page:'dashboard';
 }
 async function go(page,fromHash=false){
+  if(!S.authenticated)return;
   if(!pages.some(item=>item[0]===page))page='dashboard';
   if(!fromHash&&location.hash!==`#${page}`){location.hash=page;return}
 	if(S.page!==page)resetFilters();
@@ -326,6 +449,7 @@ function beginPageRequest(){
 function isCurrentPageRequest(request){return !request||request.id===S.pageRequest}
 function isAbortError(err){return err?.name==='AbortError'}
 async function refresh(){
+  if(!S.authenticated)return;
   const request=beginPageRequest();
   try{
     if(['nodes','pool','failed'].includes(S.page)){

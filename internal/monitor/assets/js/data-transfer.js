@@ -115,6 +115,7 @@ async function downloadResponse(path){
 async function consumeDownload(res){
   if(!res.ok){
     const data=await res.json().catch(()=>({}));
+    if(res.status===401)enterAuthGate(data?.setup_required?'setup':'login',data?.error||'登录状态已失效，请重新登录');
     throw new Error(data.error||`请求失败: ${res.status}`);
   }
   const blob=await res.blob();
@@ -135,6 +136,11 @@ async function downloadExport(){
   try{
     const headers=S.token?{Authorization:'Bearer '+S.token}:{};
     const res=await fetch('/api/export?scheme=all',{headers});
+    if(res.status===401){
+      const data=await res.json().catch(()=>({}));
+      enterAuthGate(data?.setup_required?'setup':'login',data?.error||'登录状态已失效，请重新登录');
+      throw new Error(data.error||'未授权，请先登录');
+    }
     if(!res.ok)throw new Error('导出失败: '+res.status);
     const text=await res.text();
     const blob=new Blob([text],{type:'text/plain;charset=utf-8'});

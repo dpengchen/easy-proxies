@@ -43,7 +43,7 @@ Copy-Item config.example.yaml config.yaml   # Windows PowerShell
 .\easy_proxies.exe -config config.yaml      # Windows
 ```
 
-保持终端窗口开启，然后在浏览器打开 `management.listen` 地址（默认 `http://127.0.0.1:9091`）。
+保持终端窗口开启，然后在浏览器打开 `management.listen` 地址（默认 `http://127.0.0.1:9091`）。首次访问时请按页面提示创建管理员账号和密码（密码至少 6 位），之后需要登录才可进入管理后台；忘记密码时可清空 `config.yaml` 中 `management` 下的 `username`、`password`、`password_hash`（或写入新的明文 `password`）后重启重置。
 
 ## 常见问题
 

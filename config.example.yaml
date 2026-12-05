@@ -22,7 +22,9 @@ management:
   enabled: true
   listen: 127.0.0.1:9091
   probe_target: https://www.gstatic.com/generate_204
+  username: ""
   password: ""
+  password_hash: ""
   pprof_enabled: false
 
 subscription_refresh:

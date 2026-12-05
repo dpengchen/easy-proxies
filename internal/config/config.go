@@ -136,7 +136,9 @@ type ManagementConfig struct {
 	Enabled      *bool  `yaml:"enabled"`
 	Listen       string `yaml:"listen"`
 	ProbeTarget  string `yaml:"probe_target"`
-	Password     string `yaml:"password"` // WebUI 访问密码，为空则不需要密码
+	Username     string `yaml:"username,omitempty"`      // WebUI 管理员用户名
+	Password     string `yaml:"password,omitempty"`      // 明文密码（兼容旧配置或手改重置，启动时自动迁移为 password_hash）
+	PasswordHash string `yaml:"password_hash,omitempty"` // bcrypt 密码哈希
 	PprofEnabled bool   `yaml:"pprof_enabled,omitempty"`
 }
 
@@ -1327,6 +1329,9 @@ func (c *Config) BackupYAML() ([]byte, error) {
 	backup := *c
 	backup.filePath = ""
 	backup.NodesFile = ""
+	backup.Management.Username = ""
+	backup.Management.Password = ""
+	backup.Management.PasswordHash = ""
 	backup.Subscriptions = append([]string(nil), c.Subscriptions...)
 	backup.ChainProfiles = append([]proxychain.Profile(nil), c.ChainProfiles...)
 	backup.Nodes = append([]NodeConfig(nil), c.Nodes...)
@@ -1341,6 +1346,9 @@ func DecodeBackupYAML(data []byte, path string) (*Config, error) {
 	nodes := append([]NodeConfig(nil), restored.Nodes...)
 	restored.Nodes = nil
 	restored.NodesFile = ""
+	restored.Management.Username = ""
+	restored.Management.Password = ""
+	restored.Management.PasswordHash = ""
 	restored.filePath = path
 	if err := restored.NormalizeWithPortMap(nil); err != nil {
 		return nil, fmt.Errorf("validate backup config: %w", err)

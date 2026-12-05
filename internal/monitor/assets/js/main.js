@@ -64,7 +64,7 @@ function releasePageResources(){
 }
 window.addEventListener('pagehide',releasePageResources);
 window.addEventListener('pageshow',event=>{
-  if(!event.persisted)return;
+  if(!event.persisted||!S.authenticated)return;
   startJobEventStream(true);
   setupAllAutoProbe();
   refresh().catch(()=>{});
@@ -72,8 +72,22 @@ window.addEventListener('pageshow',event=>{
 (async function boot(){
   if(localStorage.getItem('easy_proxies_sidebar_collapsed')==='1')qs('#app').classList.add('collapsed');
   syncLogoutButton();
-  renderNav();
-  try{await api('/api/ui/summary');qs('#authModal').classList.remove('show');startJobEventStream()}catch(e){}
-  setupAllAutoProbe();
-  await go(pageFromHash(),true);
+  setAuthView('loading');
+  try{
+    const headers=S.token?{Authorization:'Bearer '+S.token}:{};
+    const res=await fetch('/api/auth/status',{headers,cache:'no-store'});
+    const status=await res.json().catch(()=>({}));
+    S.initialized=!!status.initialized;
+    if(!status.initialized){
+      enterAuthGate('setup','');
+      return;
+    }
+    if(!status.authenticated){
+      enterAuthGate('login','');
+      return;
+    }
+    await enterAuthenticatedApp(status.username||'',S.token);
+  }catch(e){
+    enterAuthGate('login','无法连接管理服务，请稍后重试');
+  }
 })();

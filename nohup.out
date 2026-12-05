@@ -1,0 +1,628 @@
+2026/12/04 09:26:54 server.go:383: ✅ Monitor server started on http://0.0.0.0:9091
+No pool nodes configured; WebUI is available for importing nodes.
+Shutdown requested, initiating graceful shutdown...
+Stopping subscription manager...
+Stopping import jobs...
+Stopping box manager...
+Graceful shutdown completed
+2026/12/04 09:27:01 server.go:383: ✅ Monitor server started on http://0.0.0.0:9091
+No pool nodes configured; WebUI is available for importing nodes.
+2026/12/04 09:29:18 builder.go:234: ✅ Successfully built 59/59 nodes
+2026/12/04 09:29:18 builder.go:1410: 🔌 Multi-port listeners: 0.0.0.0:24000-24058, nodes=59, authentication=disabled
+[36mINFO[0m[0000] network: updated default interface enp0s6, index 2
+[36mINFO[0m[0000] inbound/mixed[in-rl-a-gemini]: tcp server started at 0.0.0.0:24000
+[36mINFO[0m[0000] inbound/mixed[in-rl]: tcp server started at 0.0.0.0:24001
+[36mINFO[0m[0000] inbound/mixed[in-rl-d]: tcp server started at 0.0.0.0:24002
+[36mINFO[0m[0000] inbound/mixed[in-1-rl]: tcp server started at 0.0.0.0:24003
+[36mINFO[0m[0000] inbound/mixed[in-01-rl]: tcp server started at 0.0.0.0:24004
+[36mINFO[0m[0000] inbound/mixed[in-scaleway-rl]: tcp server started at 0.0.0.0:24005
+[36mINFO[0m[0000] inbound/mixed[in-01-rl-2]: tcp server started at 0.0.0.0:24006
+[36mINFO[0m[0000] inbound/mixed[in-rl-g]: tcp server started at 0.0.0.0:24007
+[36mINFO[0m[0000] inbound/mixed[in-lisa-hy2hop-gemini]: tcp server started at 0.0.0.0:24008
+[36mINFO[0m[0000] inbound/mixed[in-lisasfo-hy2hop-b]: tcp server started at 0.0.0.0:24009
+[36mINFO[0m[0000] inbound/mixed[in-3-rl]: tcp server started at 0.0.0.0:24010
+[36mINFO[0m[0000] inbound/mixed[in-dublin-hy2hop]: tcp server started at 0.0.0.0:24011
+[36mINFO[0m[0000] inbound/mixed[in-ccsla2-hy2hop]: tcp server started at 0.0.0.0:24012
+[36mINFO[0m[0000] inbound/mixed[in-ccsla3-hy2hop]: tcp server started at 0.0.0.0:24013
+[36mINFO[0m[0000] inbound/mixed[in-rl-f]: tcp server started at 0.0.0.0:24014
+[36mINFO[0m[0000] inbound/mixed[in-ccsla1-hy2hop]: tcp server started at 0.0.0.0:24015
+[36mINFO[0m[0000] inbound/mixed[in-hy2hop]: tcp server started at 0.0.0.0:24016
+[36mINFO[0m[0000] inbound/mixed[in-rl-a]: tcp server started at 0.0.0.0:24017
+[36mINFO[0m[0000] inbound/mixed[in-lisasfo-rl-b]: tcp server started at 0.0.0.0:24018
+[36mINFO[0m[0000] inbound/mixed[in-02-rl]: tcp server started at 0.0.0.0:24019
+[36mINFO[0m[0000] inbound/mixed[in-hy2hop-2]: tcp server started at 0.0.0.0:24020
+[36mINFO[0m[0000] inbound/mixed[in-dn1-hy2hop]: tcp server started at 0.0.0.0:24021
+[36mINFO[0m[0000] inbound/mixed[in-dublin-rl]: tcp server started at 0.0.0.0:24022
+[36mINFO[0m[0000] inbound/mixed[in-rl-e]: tcp server started at 0.0.0.0:24023
+[36mINFO[0m[0000] inbound/mixed[in-05-rl-gemini]: tcp server started at 0.0.0.0:24024
+[36mINFO[0m[0000] inbound/mixed[in-07-rl]: tcp server started at 0.0.0.0:24025
+[36mINFO[0m[0000] inbound/mixed[in-01-rl-3]: tcp server started at 0.0.0.0:24026
+[36mINFO[0m[0000] inbound/mixed[in-hy2hop-3]: tcp server started at 0.0.0.0:24027
+[36mINFO[0m[0000] inbound/mixed[in-rl-e-gemini]: tcp server started at 0.0.0.0:24028
+[36mINFO[0m[0000] inbound/mixed[in-premium]: tcp server started at 0.0.0.0:24029
+[36mINFO[0m[0000] inbound/mixed[in-rl-2]: tcp server started at 0.0.0.0:24030
+[36mINFO[0m[0000] inbound/mixed[in-rl-d-gemini]: tcp server started at 0.0.0.0:24031
+[36mINFO[0m[0000] inbound/mixed[in-lisalax-rl-d]: tcp server started at 0.0.0.0:24032
+[36mINFO[0m[0000] inbound/mixed[in-vgvg-vg-vpn]: tcp server started at 0.0.0.0:24033
+[36mINFO[0m[0000] inbound/mixed[in-lisalax-rl-c]: tcp server started at 0.0.0.0:24034
+[36mINFO[0m[0000] inbound/mixed[in-rl-b-gemini]: tcp server started at 0.0.0.0:24035
+[36mINFO[0m[0000] inbound/mixed[in-lisasfo-hy2hop-a]: tcp server started at 0.0.0.0:24036
+[36mINFO[0m[0000] inbound/mixed[in-lisa-rl-gemini]: tcp server started at 0.0.0.0:24037
+[36mINFO[0m[0000] inbound/mixed[in-02-rl-2]: tcp server started at 0.0.0.0:24038
+[36mINFO[0m[0000] inbound/mixed[in-06-rl]: tcp server started at 0.0.0.0:24039
+[36mINFO[0m[0000] inbound/mixed[in-dn2-hy2hop]: tcp server started at 0.0.0.0:24040
+[36mINFO[0m[0000] inbound/mixed[in-lisasfo-rl-a]: tcp server started at 0.0.0.0:24041
+[36mINFO[0m[0000] inbound/mixed[in-dal-rl-gemini]: tcp server started at 0.0.0.0:24042
+[36mINFO[0m[0000] inbound/mixed[in-cn2-rl]: tcp server started at 0.0.0.0:24043
+[36mINFO[0m[0000] inbound/mixed[in-rl-c-gemini]: tcp server started at 0.0.0.0:24044
+[36mINFO[0m[0000] inbound/mixed[in-rl-3]: tcp server started at 0.0.0.0:24045
+[36mINFO[0m[0000] inbound/mixed[in-03-rl]: tcp server started at 0.0.0.0:24046
+[36mINFO[0m[0000] inbound/mixed[in-02-rl-3]: tcp server started at 0.0.0.0:24047
+[36mINFO[0m[0000] inbound/mixed[in-la-rl-gemini]: tcp server started at 0.0.0.0:24048
+[36mINFO[0m[0000] inbound/mixed[in-dn2-rl]: tcp server started at 0.0.0.0:24049
+[36mINFO[0m[0000] inbound/mixed[in-03-rl-2]: tcp server started at 0.0.0.0:24050
+[36mINFO[0m[0000] inbound/mixed[in-rl-c]: tcp server started at 0.0.0.0:24051
+[36mINFO[0m[0000] inbound/mixed[in-dn1-rl]: tcp server started at 0.0.0.0:24052
+[36mINFO[0m[0000] inbound/mixed[in-premium-01]: tcp server started at 0.0.0.0:24053
+[36mINFO[0m[0000] inbound/mixed[in-premium-2]: tcp server started at 0.0.0.0:24054
+[36mINFO[0m[0000] inbound/mixed[in-rl-b]: tcp server started at 0.0.0.0:24055
+[36mINFO[0m[0000] inbound/mixed[in-hy2hop-4]: tcp server started at 0.0.0.0:24056
+[36mINFO[0m[0000] inbound/mixed[in-lisalax-hy2hop-d]: tcp server started at 0.0.0.0:24057
+[36mINFO[0m[0000] inbound/mixed[in-lisalax-hy2hop-c]: tcp server started at 0.0.0.0:24058
+[36mINFO[0m[0000] sing-box started (0.00s)
+2026/12/04 09:29:18 manager.go:1163: [boxmgr] sing-box instance started with 59 nodes
+[36mINFO[0m[0000] [[38;5;229m3391267033[0m 0ms] inbound/mixed[in-rl-2]: inbound connection from 127.0.0.1:45624
+[36mINFO[0m[0000] [[38;5;213m438271173[0m 0ms] inbound/mixed[in-premium]: inbound connection from 127.0.0.1:41070
+[36mINFO[0m[0000] [[38;5;150m946608774[0m 0ms] inbound/mixed[in-rl-e-gemini]: inbound connection from 127.0.0.1:32816
+[36mINFO[0m[0000] [[38;5;189m4041135658[0m 0ms] inbound/mixed[in-hy2hop-3]: inbound connection from 127.0.0.1:42292
+[36mINFO[0m[0000] [[38;5;144m4011011456[0m 0ms] inbound/mixed[in-01-rl-3]: inbound connection from 127.0.0.1:43572
+[36mINFO[0m[0000] [[38;5;37m3448881900[0m 0ms] inbound/mixed[in-07-rl]: inbound connection from 127.0.0.1:58024
+[36mINFO[0m[0000] [[38;5;63m2853394735[0m 0ms] inbound/mixed[in-05-rl-gemini]: inbound connection from 127.0.0.1:39780
+[36mINFO[0m[0000] [[38;5;101m1963493717[0m 0ms] inbound/mixed[in-rl-e]: inbound connection from 127.0.0.1:50516
+[36mINFO[0m[0000] [[38;5;43m628030706[0m 0ms] inbound/mixed[in-dublin-rl]: inbound connection from 127.0.0.1:42948
+[36mINFO[0m[0000] [[38;5;228m4090707412[0m 0ms] inbound/mixed[in-dn1-hy2hop]: inbound connection from 127.0.0.1:47562
+[36mINFO[0m[0000] [[38;5;49m4029055480[0m 0ms] inbound/mixed[in-hy2hop-2]: inbound connection from 127.0.0.1:40872
+[36mINFO[0m[0000] [[38;5;111m641987679[0m 0ms] inbound/mixed[in-02-rl]: inbound connection from 127.0.0.1:36848
+[36mINFO[0m[0000] [[38;5;71m1807535671[0m 0ms] inbound/mixed[in-lisasfo-rl-b]: inbound connection from 127.0.0.1:36552
+[36mINFO[0m[0000] [[38;5;217m2722103753[0m 0ms] inbound/mixed[in-rl-a]: inbound connection from 127.0.0.1:44008
+[36mINFO[0m[0000] [[38;5;83m1483926676[0m 0ms] inbound/mixed[in-hy2hop]: inbound connection from 127.0.0.1:46004
+[36mINFO[0m[0000] [[38;5;122m656468845[0m 0ms] inbound/mixed[in-ccsla1-hy2hop]: inbound connection from 127.0.0.1:35514
+[36mINFO[0m[0000] [[38;5;96m3237903952[0m 0ms] inbound/mixed[in-rl-f]: inbound connection from 127.0.0.1:59298
+[36mINFO[0m[0000] [[38;5;97m3878657105[0m 0ms] inbound/mixed[in-ccsla3-hy2hop]: inbound connection from 127.0.0.1:54812
+[36mINFO[0m[0000] [[38;5;84m960806547[0m 0ms] inbound/mixed[in-ccsla2-hy2hop]: inbound connection from 127.0.0.1:58602
+[36mINFO[0m[0000] [[38;5;118m548451697[0m 0ms] inbound/mixed[in-dublin-hy2hop]: inbound connection from 127.0.0.1:35294
+[36mINFO[0m[0000] [[38;5;170m845950874[0m 0ms] inbound/mixed[in-3-rl]: inbound connection from 127.0.0.1:48856
+[36mINFO[0m[0000] [[38;5;47m224569590[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-b]: inbound connection from 127.0.0.1:52188
+[36mINFO[0m[0000] [[38;5;229m3136167385[0m 0ms] inbound/mixed[in-lisa-hy2hop-gemini]: inbound connection from 127.0.0.1:35584
+[36mINFO[0m[0000] [[38;5;178m1772252834[0m 0ms] inbound/mixed[in-rl-g]: inbound connection from 127.0.0.1:58376
+[36mINFO[0m[0000] [[38;5;123m3849944939[0m 0ms] inbound/mixed[in-01-rl-2]: inbound connection from 127.0.0.1:38384
+[36mINFO[0m[0000] [[38;5;120m3740317039[0m 0ms] inbound/mixed[in-scaleway-rl]: inbound connection from 127.0.0.1:56986
+[36mINFO[0m[0000] [[38;5;46m3671703838[0m 0ms] inbound/mixed[in-01-rl]: inbound connection from 127.0.0.1:58526
+[36mINFO[0m[0000] [[38;5;51m3551389731[0m 0ms] inbound/mixed[in-1-rl]: inbound connection from 127.0.0.1:37702
+[36mINFO[0m[0000] [[38;5;34m2027106578[0m 0ms] inbound/mixed[in-rl-d]: inbound connection from 127.0.0.1:42938
+[36mINFO[0m[0000] [[38;5;174m1374494110[0m 0ms] inbound/mixed[in-rl]: inbound connection from 127.0.0.1:43072
+[36mINFO[0m[0000] [[38;5;107m1596789083[0m 0ms] inbound/mixed[in-rl-d-gemini]: inbound connection from 127.0.0.1:44266
+[36mINFO[0m[0000] [[38;5;200m1796134328[0m 0ms] inbound/mixed[in-rl-a-gemini]: inbound connection from 127.0.0.1:36896
+[36mINFO[0m[0000] [[38;5;110m2725035358[0m 0ms] inbound/mixed[in-lisalax-rl-d]: inbound connection from 127.0.0.1:34696
+[36mINFO[0m[0000] [[38;5;192m4220486320[0m 0ms] inbound/mixed[in-lisalax-hy2hop-c]: inbound connection from 127.0.0.1:45626
+[36mINFO[0m[0000] [[38;5;83m1466439060[0m 0ms] inbound/mixed[in-lisalax-hy2hop-d]: inbound connection from 127.0.0.1:56640
+[36mINFO[0m[0000] [[38;5;227m332090579[0m 0ms] inbound/mixed[in-hy2hop-4]: inbound connection from 127.0.0.1:56392
+[36mINFO[0m[0000] [[38;5;191m4079598767[0m 0ms] inbound/mixed[in-rl-b]: inbound connection from 127.0.0.1:58166
+[36mINFO[0m[0000] [[38;5;46m1709315829[0m 0ms] inbound/mixed[in-premium-2]: inbound connection from 127.0.0.1:38730
+[36mINFO[0m[0000] [[38;5;107m1390031451[0m 0ms] inbound/mixed[in-premium-01]: inbound connection from 127.0.0.1:56486
+[36mINFO[0m[0000] [[38;5;46m1648580597[0m 0ms] inbound/mixed[in-dn1-rl]: inbound connection from 127.0.0.1:33770
+[36mINFO[0m[0000] [[38;5;133m3449077365[0m 0ms] inbound/mixed[in-rl-c]: inbound connection from 127.0.0.1:41426
+[36mINFO[0m[0000] [[38;5;117m1554596453[0m 0ms] inbound/mixed[in-03-rl-2]: inbound connection from 127.0.0.1:41416
+[36mINFO[0m[0000] [[38;5;145m397603201[0m 0ms] inbound/mixed[in-dn2-rl]: inbound connection from 127.0.0.1:51652
+[36mINFO[0m[0000] [[38;5;31m923081702[0m 0ms] inbound/mixed[in-la-rl-gemini]: inbound connection from 127.0.0.1:59640
+[36mINFO[0m[0000] [[38;5;149m4202472581[0m 0ms] inbound/mixed[in-02-rl-3]: inbound connection from 127.0.0.1:51766
+[36mINFO[0m[0000] [[38;5;175m568806815[0m 0ms] inbound/mixed[in-03-rl]: inbound connection from 127.0.0.1:48408
+[36mINFO[0m[0000] [[38;5;41m3061266672[0m 0ms] inbound/mixed[in-rl-3]: inbound connection from 127.0.0.1:56056
+[36mINFO[0m[0000] [[38;5;191m3127242159[0m 0ms] inbound/mixed[in-rl-c-gemini]: inbound connection from 127.0.0.1:41378
+[36mINFO[0m[0000] [[38;5;203m1532408763[0m 0ms] inbound/mixed[in-cn2-rl]: inbound connection from 127.0.0.1:41814
+[36mINFO[0m[0000] [[38;5;97m2520416081[0m 0ms] inbound/mixed[in-dal-rl-gemini]: inbound connection from 127.0.0.1:45414
+[36mINFO[0m[0000] [[38;5;223m2083817183[0m 0ms] inbound/mixed[in-lisasfo-rl-a]: inbound connection from 127.0.0.1:59556
+[36mINFO[0m[0000] [[38;5;84m3116883859[0m 0ms] inbound/mixed[in-dn2-hy2hop]: inbound connection from 127.0.0.1:53402
+[36mINFO[0m[0000] [[38;5;86m49897617[0m 0ms] inbound/mixed[in-06-rl]: inbound connection from 127.0.0.1:37734
+[36mINFO[0m[0000] [[38;5;65m3745288753[0m 0ms] inbound/mixed[in-02-rl-2]: inbound connection from 127.0.0.1:47896
+[36mINFO[0m[0000] [[38;5;32m3689093136[0m 0ms] inbound/mixed[in-lisa-rl-gemini]: inbound connection from 127.0.0.1:35530
+[36mINFO[0m[0000] [[38;5;224m2894319070[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-a]: inbound connection from 127.0.0.1:58128
+[36mINFO[0m[0000] [[38;5;185m3364340393[0m 0ms] inbound/mixed[in-rl-b-gemini]: inbound connection from 127.0.0.1:52494
+[36mINFO[0m[0000] [[38;5;46m2447733278[0m 0ms] inbound/mixed[in-lisalax-rl-c]: inbound connection from 127.0.0.1:53814
+[36mINFO[0m[0000] [[38;5;29m65659364[0m 0ms] inbound/mixed[in-vgvg-vg-vpn]: inbound connection from 127.0.0.1:32920
+[36mINFO[0m[20666] [[38;5;148m3656907908[0m 0ms] inbound/mixed[in-la-rl-gemini]: inbound connection from 127.0.0.1:49006
+[36mINFO[0m[20666] [[38;5;148m3656907908[0m 1ms] inbound/mixed[in-la-rl-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;148m3656907908[0m 1ms] outbound/vless[la-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;148m3656907908[0m 32ms] outbound/vless[la-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;207m483631039[0m 0ms] inbound/mixed[in-rl-d-gemini]: inbound connection from 127.0.0.1:55142
+[36mINFO[0m[20666] [[38;5;207m483631039[0m 0ms] inbound/mixed[in-rl-d-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;207m483631039[0m 0ms] outbound/vless[rl-d-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;97m919367761[0m 0ms] inbound/mixed[in-rl-b-gemini]: inbound connection from 127.0.0.1:43396
+[36mINFO[0m[20666] [[38;5;97m919367761[0m 0ms] inbound/mixed[in-rl-b-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;97m919367761[0m 0ms] outbound/vless[rl-b-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;207m483631039[0m 56ms] outbound/vless[rl-d-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;190m3102134569[0m 0ms] inbound/mixed[in-lisasfo-rl-b]: inbound connection from 127.0.0.1:43330
+[36mINFO[0m[20666] [[38;5;190m3102134569[0m 0ms] inbound/mixed[in-lisasfo-rl-b]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;190m3102134569[0m 0ms] outbound/vless[lisasfo-rl-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;72m3930924600[0m 0ms] inbound/mixed[in-lisalax-hy2hop-c]: inbound connection from 127.0.0.1:57830
+[36mINFO[0m[20666] [[38;5;72m3930924600[0m 0ms] inbound/mixed[in-lisalax-hy2hop-c]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;72m3930924600[0m 0ms] outbound/hysteria2[lisalax-hy2hop-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;97m919367761[0m 50ms] outbound/vless[rl-b-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;28m570686988[0m 0ms] inbound/mixed[in-dal-rl-gemini]: inbound connection from 127.0.0.1:46432
+[36mINFO[0m[20666] [[38;5;28m570686988[0m 0ms] inbound/mixed[in-dal-rl-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;28m570686988[0m 0ms] outbound/vless[dal-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;224m1070649607[0m 0ms] inbound/mixed[in-ccsla1-hy2hop]: inbound connection from 127.0.0.1:38694
+[36mINFO[0m[20666] [[38;5;224m1070649607[0m 0ms] inbound/mixed[in-ccsla1-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;224m1070649607[0m 0ms] outbound/hysteria2[ccsla1-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;107m2148076891[0m 0ms] inbound/mixed[in-lisalax-hy2hop-d]: inbound connection from 127.0.0.1:46820
+[36mINFO[0m[20666] [[38;5;107m2148076891[0m 0ms] inbound/mixed[in-lisalax-hy2hop-d]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;107m2148076891[0m 0ms] outbound/hysteria2[lisalax-hy2hop-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;136m81409656[0m 0ms] inbound/mixed[in-lisalax-rl-d]: inbound connection from 127.0.0.1:39626
+[36mINFO[0m[20666] [[38;5;136m81409656[0m 0ms] inbound/mixed[in-lisalax-rl-d]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;136m81409656[0m 0ms] outbound/vless[lisalax-rl-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;189m148607018[0m 0ms] inbound/mixed[in-lisalax-rl-c]: inbound connection from 127.0.0.1:44082
+[36mINFO[0m[20666] [[38;5;189m148607018[0m 0ms] inbound/mixed[in-lisalax-rl-c]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;189m148607018[0m 0ms] outbound/vless[lisalax-rl-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;28m570686988[0m 129ms] outbound/vless[dal-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;190m3102134569[0m 179ms] outbound/vless[lisasfo-rl-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;189m148607018[0m 78ms] outbound/vless[lisalax-rl-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;79m3089938495[0m 0ms] inbound/mixed[in-rl-3]: inbound connection from 127.0.0.1:52144
+[36mINFO[0m[20666] [[38;5;79m3089938495[0m 0ms] inbound/mixed[in-rl-3]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;79m3089938495[0m 0ms] outbound/vless[rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20666] [[38;5;136m81409656[0m 163ms] outbound/vless[lisalax-rl-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;95m998691407[0m 0ms] inbound/mixed[in-01-rl-2]: inbound connection from 127.0.0.1:46366
+[36mINFO[0m[20667] [[38;5;95m998691407[0m 0ms] inbound/mixed[in-01-rl-2]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;95m998691407[0m 0ms] outbound/vless[01-rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;192m3074822064[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-b]: inbound connection from 127.0.0.1:40636
+[36mINFO[0m[20667] [[38;5;192m3074822064[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-b]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;192m3074822064[0m 0ms] outbound/hysteria2[lisasfo-hy2hop-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;95m998691407[0m 30ms] outbound/vless[01-rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;87m1215265607[0m 0ms] inbound/mixed[in-rl-b]: inbound connection from 127.0.0.1:44564
+[36mINFO[0m[20667] [[38;5;87m1215265607[0m 0ms] inbound/mixed[in-rl-b]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;87m1215265607[0m 0ms] outbound/vless[rl-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;40m1735407[0m 0ms] inbound/mixed[in-ccsla2-hy2hop]: inbound connection from 127.0.0.1:51276
+[36mINFO[0m[20667] [[38;5;40m1735407[0m 0ms] inbound/mixed[in-ccsla2-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;40m1735407[0m 0ms] outbound/hysteria2[ccsla2-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;155m4073652875[0m 0ms] inbound/mixed[in-rl-d]: inbound connection from 127.0.0.1:36186
+[36mINFO[0m[20667] [[38;5;155m4073652875[0m 0ms] inbound/mixed[in-rl-d]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;155m4073652875[0m 0ms] outbound/vless[rl-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;79m3089938495[0m 313ms] outbound/vless[rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;85m1142142277[0m 0ms] inbound/mixed[in-dublin-rl]: inbound connection from 127.0.0.1:34350
+[36mINFO[0m[20667] [[38;5;85m1142142277[0m 0ms] inbound/mixed[in-dublin-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;85m1142142277[0m 0ms] outbound/vless[dublin-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;178m2457535138[0m 0ms] inbound/mixed[in-dn2-hy2hop]: inbound connection from 127.0.0.1:43840
+[36mINFO[0m[20667] [[38;5;178m2457535138[0m 0ms] inbound/mixed[in-dn2-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;178m2457535138[0m 0ms] outbound/hysteria2[dn2-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;188m2771255339[0m 0ms] inbound/mixed[in-rl-f]: inbound connection from 127.0.0.1:38292
+[36mINFO[0m[20667] [[38;5;188m2771255339[0m 0ms] inbound/mixed[in-rl-f]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;188m2771255339[0m 0ms] outbound/vless[rl-f]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;148m1171796356[0m 0ms] inbound/mixed[in-dn1-hy2hop]: inbound connection from 127.0.0.1:54018
+[36mINFO[0m[20667] [[38;5;148m1171796356[0m 0ms] inbound/mixed[in-dn1-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;148m1171796356[0m 0ms] outbound/hysteria2[dn1-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;87m1215265607[0m 341ms] outbound/vless[rl-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;101m1367745877[0m 0ms] inbound/mixed[in-lisa-rl-gemini]: inbound connection from 127.0.0.1:50636
+[36mINFO[0m[20667] [[38;5;101m1367745877[0m 0ms] inbound/mixed[in-lisa-rl-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;101m1367745877[0m 0ms] outbound/vless[lisa-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;155m4073652875[0m 345ms] outbound/vless[rl-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;70m288112182[0m 0ms] inbound/mixed[in-hy2hop]: inbound connection from 127.0.0.1:55600
+[36mINFO[0m[20667] [[38;5;70m288112182[0m 0ms] inbound/mixed[in-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;70m288112182[0m 0ms] outbound/hysteria2[hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;85m1142142277[0m 445ms] outbound/vless[dublin-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;188m2771255339[0m 337ms] outbound/vless[rl-f]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;87m3256194375[0m 0ms] inbound/mixed[in-rl-e-gemini]: inbound connection from 127.0.0.1:51276
+[36mINFO[0m[20667] [[38;5;87m3256194375[0m 0ms] inbound/mixed[in-rl-e-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;87m3256194375[0m 0ms] outbound/vless[rl-e-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;101m1367745877[0m 405ms] outbound/vless[lisa-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;156m1409642636[0m 0ms] inbound/mixed[in-lisa-hy2hop-gemini]: inbound connection from 127.0.0.1:48080
+[36mINFO[0m[20667] [[38;5;156m1409642636[0m 0ms] inbound/mixed[in-lisa-hy2hop-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;156m1409642636[0m 0ms] outbound/hysteria2[lisa-hy2hop-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20667] [[38;5;87m3256194375[0m 43ms] outbound/vless[rl-e-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;42m190342682[0m 0ms] inbound/mixed[in-05-rl-gemini]: inbound connection from 127.0.0.1:38030
+[36mINFO[0m[20668] [[38;5;42m190342682[0m 0ms] inbound/mixed[in-05-rl-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;42m190342682[0m 0ms] outbound/vless[05-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;222m3257408265[0m 0ms] inbound/mixed[in-hy2hop-3]: inbound connection from 127.0.0.1:37716
+[36mINFO[0m[20668] [[38;5;222m3257408265[0m 0ms] inbound/mixed[in-hy2hop-3]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;222m3257408265[0m 0ms] outbound/hysteria2[hy2hop-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;113m1506247009[0m 0ms] inbound/mixed[in-hy2hop-2]: inbound connection from 127.0.0.1:59106
+[36mINFO[0m[20668] [[38;5;113m1506247009[0m 0ms] inbound/mixed[in-hy2hop-2]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;113m1506247009[0m 0ms] outbound/hysteria2[hy2hop-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;210m649241794[0m 0ms] inbound/mixed[in-dn2-rl]: inbound connection from 127.0.0.1:50826
+[36mINFO[0m[20668] [[38;5;210m649241794[0m 0ms] inbound/mixed[in-dn2-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;210m649241794[0m 0ms] outbound/vless[dn2-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;77m1668468541[0m 0ms] inbound/mixed[in-scaleway-rl]: inbound connection from 127.0.0.1:60044
+[36mINFO[0m[20668] [[38;5;77m1668468541[0m 0ms] inbound/mixed[in-scaleway-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;77m1668468541[0m 0ms] outbound/vless[scaleway-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;230m4292343254[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-a]: inbound connection from 127.0.0.1:54452
+[36mINFO[0m[20668] [[38;5;230m4292343254[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-a]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;230m4292343254[0m 0ms] outbound/hysteria2[lisasfo-hy2hop-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;42m190342682[0m 152ms] outbound/vless[05-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;210m649241794[0m 354ms] outbound/vless[dn2-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;228m1982605571[0m 0ms] inbound/mixed[in-02-rl]: inbound connection from 127.0.0.1:47842
+[36mINFO[0m[20668] [[38;5;228m1982605571[0m 0ms] inbound/mixed[in-02-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;228m1982605571[0m 0ms] outbound/vless[02-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;62m1683274030[0m 0ms] inbound/mixed[in-rl-2]: inbound connection from 127.0.0.1:60042
+[36mINFO[0m[20668] [[38;5;62m1683274030[0m 0ms] inbound/mixed[in-rl-2]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;62m1683274030[0m 0ms] outbound/vless[rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;62m1683274030[0m 199ms] outbound/vless[rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;180m2999778980[0m 0ms] inbound/mixed[in-rl-a]: inbound connection from 127.0.0.1:37246
+[36mINFO[0m[20668] [[38;5;180m2999778980[0m 0ms] inbound/mixed[in-rl-a]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;180m2999778980[0m 0ms] outbound/vless[rl-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;228m1982605571[0m 263ms] outbound/vless[02-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;194m1749427493[0m 0ms] inbound/mixed[in-rl-c]: inbound connection from 127.0.0.1:41778
+[36mINFO[0m[20668] [[38;5;194m1749427493[0m 0ms] inbound/mixed[in-rl-c]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;194m1749427493[0m 0ms] outbound/vless[rl-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;136m2148219256[0m 0ms] inbound/mixed[in-rl-g]: inbound connection from 127.0.0.1:50084
+[36mINFO[0m[20668] [[38;5;136m2148219256[0m 0ms] inbound/mixed[in-rl-g]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;136m2148219256[0m 0ms] outbound/vless[rl-g]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;41m3214753776[0m 0ms] inbound/mixed[in-rl-e]: inbound connection from 127.0.0.1:56436
+[36mINFO[0m[20668] [[38;5;41m3214753776[0m 0ms] inbound/mixed[in-rl-e]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;41m3214753776[0m 0ms] outbound/vless[rl-e]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;229m48019413[0m 0ms] inbound/mixed[in-01-rl-3]: inbound connection from 127.0.0.1:36836
+[36mINFO[0m[20668] [[38;5;229m48019413[0m 0ms] inbound/mixed[in-01-rl-3]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;229m48019413[0m 0ms] outbound/vless[01-rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;224m193188816[0m 0ms] inbound/mixed[in-lisasfo-rl-a]: inbound connection from 127.0.0.1:38846
+[36mINFO[0m[20668] [[38;5;224m193188816[0m 0ms] inbound/mixed[in-lisasfo-rl-a]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20668] [[38;5;224m193188816[0m 0ms] outbound/vless[lisasfo-rl-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;29m1126244580[0m 0ms] inbound/mixed[in-02-rl-3]: inbound connection from 127.0.0.1:49594
+[36mINFO[0m[20669] [[38;5;29m1126244580[0m 0ms] inbound/mixed[in-02-rl-3]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;29m1126244580[0m 0ms] outbound/vless[02-rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;224m193188816[0m 50ms] outbound/vless[lisasfo-rl-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;194m1749427493[0m 359ms] outbound/vless[rl-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;180m2999778980[0m 439ms] outbound/vless[rl-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;77m1668468541[0m 1.2s] outbound/vless[scaleway-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;136m2148219256[0m 336ms] outbound/vless[rl-g]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;41m3214753776[0m 354ms] outbound/vless[rl-e]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;228m2972384515[0m 0ms] inbound/mixed[in-06-rl]: inbound connection from 127.0.0.1:52712
+[36mINFO[0m[20669] [[38;5;228m2972384515[0m 0ms] inbound/mixed[in-06-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;228m2972384515[0m 0ms] outbound/vless[06-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;159m2379507016[0m 0ms] inbound/mixed[in-dublin-hy2hop]: inbound connection from 127.0.0.1:45710
+[36mINFO[0m[20669] [[38;5;159m2379507016[0m 0ms] inbound/mixed[in-dublin-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;159m2379507016[0m 0ms] outbound/hysteria2[dublin-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;228m2972384515[0m 185ms] outbound/vless[06-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;29m1126244580[0m 482ms] outbound/vless[02-rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;69m903740213[0m 0ms] inbound/mixed[in-01-rl]: inbound connection from 127.0.0.1:60976
+[36mINFO[0m[20669] [[38;5;69m903740213[0m 0ms] inbound/mixed[in-01-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20669] [[38;5;69m903740213[0m 0ms] outbound/vless[01-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20670] [[38;5;194m1391688882[0m 0ms] inbound/mixed[in-02-rl-2]: inbound connection from 127.0.0.1:39450
+[36mINFO[0m[20670] [[38;5;194m1391688882[0m 0ms] inbound/mixed[in-02-rl-2]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20670] [[38;5;194m1391688882[0m 0ms] outbound/vless[02-rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20670] [[38;5;69m903740213[0m 609ms] outbound/vless[01-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20670] [[38;5;215m19868359[0m 0ms] inbound/mixed[in-07-rl]: inbound connection from 127.0.0.1:35828
+[36mINFO[0m[20670] [[38;5;215m19868359[0m 0ms] inbound/mixed[in-07-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20670] [[38;5;215m19868359[0m 0ms] outbound/vless[07-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20670] [[38;5;229m48019413[0m 1.92s] outbound/vless[01-rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20671] [[38;5;45m2423320349[0m 0ms] inbound/mixed[in-dn1-rl]: inbound connection from 127.0.0.1:35370
+[36mINFO[0m[20671] [[38;5;45m2423320349[0m 0ms] inbound/mixed[in-dn1-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20671] [[38;5;45m2423320349[0m 0ms] outbound/vless[dn1-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20671] [[38;5;45m2423320349[0m 237ms] outbound/vless[dn1-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20671] [[38;5;215m19868359[0m 1.2s] outbound/vless[07-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20672] [[38;5;194m1391688882[0m 2.47s] outbound/vless[02-rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20672] [[38;5;195m2256040115[0m 0ms] inbound/mixed[in-03-rl]: inbound connection from 127.0.0.1:36960
+[36mINFO[0m[20672] [[38;5;195m2256040115[0m 0ms] inbound/mixed[in-03-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20672] [[38;5;195m2256040115[0m 0ms] outbound/vless[03-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20674] [[38;5;195m2256040115[0m 1.72s] outbound/vless[03-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20676] [[38;5;49m3052896033[0m 0ms] inbound/mixed[in-rl-d-gemini]: inbound connection from 127.0.0.1:60434
+[36mINFO[0m[20676] [[38;5;49m3052896033[0m 0ms] inbound/mixed[in-rl-d-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20676] [[38;5;49m3052896033[0m 0ms] outbound/vless[rl-d-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20676] [[38;5;49m3052896033[0m 43ms] outbound/vless[rl-d-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20676] [[38;5;194m2034919858[0m 0ms] inbound/mixed[in-rl-c-gemini]: inbound connection from 127.0.0.1:43940
+[36mINFO[0m[20676] [[38;5;194m2034919858[0m 0ms] inbound/mixed[in-rl-c-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20676] [[38;5;194m2034919858[0m 0ms] outbound/vless[rl-c-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20676] [[38;5;194m2034919858[0m 57ms] outbound/vless[rl-c-gemini]: outbound connection to www.gstatic.com:443
+2026/12/04 15:14:10 manager.go:1163: [boxmgr] incremental multi-port reconcile completed: added=2 removed=14 total=47
+[36mINFO[0m[20692] [[38;5;87m4118454160[0m 0ms] inbound/mixed[in-lisa-rl-gemini]: inbound connection from 127.0.0.1:60316
+[36mINFO[0m[20692] [[38;5;51m2424064762[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-a]: inbound connection from 127.0.0.1:38252
+[36mINFO[0m[20692] [[38;5;220m2692709899[0m 0ms] inbound/mixed[in-rl-b-gemini]: inbound connection from 127.0.0.1:41368
+[36mINFO[0m[20692] [[38;5;39m2199733230[0m 0ms] inbound/mixed[in-lisalax-rl-c]: inbound connection from 127.0.0.1:39082
+[36mINFO[0m[20692] [[38;5;230m2845995990[0m 0ms] inbound/mixed[in-lisalax-rl-d]: inbound connection from 127.0.0.1:43628
+[36mINFO[0m[20692] [[38;5;209m1029430465[0m 0ms] inbound/mixed[in-rl-d-gemini]: inbound connection from 127.0.0.1:40042
+[36mINFO[0m[20692] [[38;5;225m2006925021[0m 0ms] inbound/mixed[in-rl-e-gemini]: inbound connection from 127.0.0.1:50500
+[36mINFO[0m[20692] [[38;5;120m2065033071[0m 0ms] inbound/mixed[in-hy2hop-3]: inbound connection from 127.0.0.1:35820
+[36mINFO[0m[20692] [[38;5;123m4155620715[0m 0ms] inbound/mixed[in-01-rl-3]: inbound connection from 127.0.0.1:46818
+[36mINFO[0m[20692] [[38;5;84m1070677139[0m 0ms] inbound/mixed[in-07-rl]: inbound connection from 127.0.0.1:39928
+[36mINFO[0m[20692] [[38;5;158m386148681[0m 0ms] inbound/mixed[in-05-rl-gemini]: inbound connection from 127.0.0.1:48550
+[36mINFO[0m[20692] [[38;5;96m3847695184[0m 0ms] inbound/mixed[in-rl-e]: inbound connection from 127.0.0.1:51956
+[36mINFO[0m[20692] [[38;5;219m3046514891[0m 0ms] inbound/mixed[in-dublin-rl]: inbound connection from 127.0.0.1:52838
+[36mINFO[0m[20692] [[38;5;227m385002707[0m 0ms] inbound/mixed[in-dn1-hy2hop]: inbound connection from 127.0.0.1:34180
+[36mINFO[0m[20692] [[38;5;121m3774352238[0m 0ms] inbound/mixed[in-hy2hop-2]: inbound connection from 127.0.0.1:46452
+[36mINFO[0m[20692] [[38;5;98m620168786[0m 0ms] inbound/mixed[in-02-rl]: inbound connection from 127.0.0.1:46076
+[36mINFO[0m[20692] [[38;5;34m3512465426[0m 0ms] inbound/mixed[in-lisasfo-rl-b]: inbound connection from 127.0.0.1:34976
+[36mINFO[0m[20692] [[38;5;190m4171911465[0m 0ms] inbound/mixed[in-rl-a]: inbound connection from 127.0.0.1:50208
+[36mINFO[0m[20692] [[38;5;46m3062374430[0m 0ms] inbound/mixed[in-hy2hop]: inbound connection from 127.0.0.1:41608
+[36mINFO[0m[20692] [[38;5;39m2641116910[0m 0ms] inbound/mixed[in-ccsla1-hy2hop]: inbound connection from 127.0.0.1:53272
+[36mINFO[0m[20692] [[38;5;189m1398602925[0m 0ms] inbound/mixed[in-rl-f]: inbound connection from 127.0.0.1:50876
+[36mINFO[0m[20692] [[38;5;123m4238211692[0m 0ms] inbound/mixed[in-ccsla2-hy2hop]: inbound connection from 127.0.0.1:39326
+[36mINFO[0m[20692] [[38;5;212m571934404[0m 0ms] inbound/mixed[in-dublin-hy2hop]: inbound connection from 127.0.0.1:43816
+[36mINFO[0m[20692] [[38;5;187m2416450219[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-b]: inbound connection from 127.0.0.1:41574
+[36mINFO[0m[20692] [[38;5;36m1205299732[0m 0ms] inbound/mixed[in-lisa-hy2hop-gemini]: inbound connection from 127.0.0.1:58042
+[36mINFO[0m[20692] [[38;5;106m2752682330[0m 0ms] inbound/mixed[in-rl-g]: inbound connection from 127.0.0.1:52872
+[36mINFO[0m[20692] [[38;5;155m1276183116[0m 0ms] inbound/mixed[in-01-rl-2]: inbound connection from 127.0.0.1:42670
+[36mINFO[0m[20692] [[38;5;191m4133173679[0m 0ms] inbound/mixed[in-scaleway-rl]: inbound connection from 127.0.0.1:51022
+[36mINFO[0m[20692] [[38;5;153m1596699785[0m 0ms] inbound/mixed[in-01-rl]: inbound connection from 127.0.0.1:51394
+[36mINFO[0m[20692] [[38;5;226m1631335132[0m 0ms] inbound/mixed[in-02-rl-2]: inbound connection from 127.0.0.1:57502
+[36mINFO[0m[20692] [[38;5;122m1788327018[0m 0ms] inbound/mixed[in-rl-d]: inbound connection from 127.0.0.1:36634
+[36mINFO[0m[20692] [[38;5;228m1370148099[0m 0ms] inbound/mixed[in-lisalax-hy2hop-c]: inbound connection from 127.0.0.1:37622
+[36mINFO[0m[20692] [[38;5;122m417362285[0m 0ms] inbound/mixed[in-lisalax-hy2hop-d]: inbound connection from 127.0.0.1:60584
+[36mINFO[0m[20692] [[38;5;42m3842367985[0m 0ms] inbound/mixed[in-rl-b]: inbound connection from 127.0.0.1:33928
+[36mINFO[0m[20692] [[38;5;43m135778587[0m 0ms] inbound/mixed[in-dn1-rl]: inbound connection from 127.0.0.1:35912
+[36mINFO[0m[20692] [[38;5;87m1628000144[0m 0ms] inbound/mixed[in-rl-c]: inbound connection from 127.0.0.1:37384
+[36mINFO[0m[20692] [[38;5;224m790294992[0m 0ms] inbound/mixed[in-dn2-rl]: inbound connection from 127.0.0.1:51504
+[36mINFO[0m[20692] [[38;5;190m1611560745[0m 0ms] inbound/mixed[in-la-rl-gemini]: inbound connection from 127.0.0.1:40560
+[36mINFO[0m[20692] [[38;5;156m1482827[0m 0ms] inbound/mixed[in-02-rl-3]: inbound connection from 127.0.0.1:34696
+[36mINFO[0m[20692] [[38;5;188m2706818732[0m 0ms] inbound/mixed[in-03-rl]: inbound connection from 127.0.0.1:35644
+[36mINFO[0m[20692] [[38;5;205m3294904253[0m 0ms] inbound/mixed[in-rl-c-gemini]: inbound connection from 127.0.0.1:40364
+[36mINFO[0m[20692] [[38;5;175m4093522335[0m 0ms] inbound/mixed[in-dal-rl-gemini]: inbound connection from 127.0.0.1:42646
+[36mINFO[0m[20692] [[38;5;201m2955084985[0m 0ms] inbound/mixed[in-lisasfo-rl-a]: inbound connection from 127.0.0.1:33544
+[36mINFO[0m[20692] [[38;5;123m4201913963[0m 0ms] inbound/mixed[in-dn2-hy2hop]: inbound connection from 127.0.0.1:60902
+[36mINFO[0m[20692] [[38;5;84m3686414916[0m 0ms] inbound/mixed[in-06-rl]: inbound connection from 127.0.0.1:54718
+[31mERROR[0m[0005] [[38;5;72m3032982840[0m 5.0s] connection: open connection to ipinfo.io:443 using outbound/vless[test-d86572b7f3665548]: dial tcp 118.166.44.248:443: i/o timeout
+[31mERROR[0m[0010] [[38;5;45m1946876957[0m 5.0s] connection: open connection to ip-api.com:80 using outbound/vless[test-d86572b7f3665548]: dial tcp 118.166.44.248:443: i/o timeout
+[31mERROR[0m[0011] [[38;5;222m554772745[0m 1.49s] connection: open connection to api.country.is:443 using outbound/vless[test-d86572b7f3665548]: dial tcp 118.166.44.248:443: i/o timeout
+2026/12/04 15:15:11 manager.go:1163: [boxmgr] incremental multi-port reconcile completed: added=1 removed=0 total=48
+[36mINFO[0m[20753] [[38;5;209m1569536449[0m 0ms] inbound/mixed[in-lisa-rl-gemini]: inbound connection from 127.0.0.1:41642
+[36mINFO[0m[20753] [[38;5;42m4272102682[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-a]: inbound connection from 127.0.0.1:58122
+[36mINFO[0m[20753] [[38;5;229m1316219609[0m 0ms] inbound/mixed[in-rl-b-gemini]: inbound connection from 127.0.0.1:52098
+[36mINFO[0m[20753] [[38;5;191m2580132392[0m 0ms] inbound/mixed[in-lisalax-rl-c]: inbound connection from 127.0.0.1:58330
+[36mINFO[0m[20753] [[38;5;195m4122031099[0m 0ms] inbound/mixed[in-lisalax-rl-d]: inbound connection from 127.0.0.1:38444
+[36mINFO[0m[20753] [[38;5;227m365813203[0m 0ms] inbound/mixed[in-rl-d-gemini]: inbound connection from 127.0.0.1:57712
+[36mINFO[0m[20753] [[38;5;227m3511838683[0m 0ms] inbound/mixed[in-rl-e-gemini]: inbound connection from 127.0.0.1:53002
+[36mINFO[0m[20753] [[38;5;230m2691881473[0m 0ms] inbound/mixed[in-hy2hop-3]: inbound connection from 127.0.0.1:45622
+[36mINFO[0m[20753] [[38;5;153m2493794185[0m 0ms] inbound/mixed[in-01-rl-3]: inbound connection from 127.0.0.1:46598
+[36mINFO[0m[20753] [[38;5;204m2037013180[0m 0ms] inbound/mixed[in-07-rl]: inbound connection from 127.0.0.1:40864
+[36mINFO[0m[20753] [[38;5;186m1649227178[0m 0ms] inbound/mixed[in-05-rl-gemini]: inbound connection from 127.0.0.1:33450
+[36mINFO[0m[20753] [[38;5;205m88880061[0m 0ms] inbound/mixed[in-rl-e]: inbound connection from 127.0.0.1:39206
+[36mINFO[0m[20753] [[38;5;50m1686012085[0m 0ms] inbound/mixed[in-dublin-rl]: inbound connection from 127.0.0.1:35054
+[36mINFO[0m[20753] [[38;5;191m2879127039[0m 0ms] inbound/mixed[in-dn1-hy2hop]: inbound connection from 127.0.0.1:51468
+[36mINFO[0m[20753] [[38;5;209m1175136705[0m 0ms] inbound/mixed[in-hy2hop-2]: inbound connection from 127.0.0.1:34738
+[36mINFO[0m[20753] [[38;5;145m480873089[0m 0ms] inbound/mixed[in-02-rl]: inbound connection from 127.0.0.1:54450
+[36mINFO[0m[20753] [[38;5;82m440895298[0m 0ms] inbound/mixed[in-lisasfo-rl-b]: inbound connection from 127.0.0.1:59534
+[36mINFO[0m[20753] [[38;5;50m3204940213[0m 0ms] inbound/mixed[in-rl-a]: inbound connection from 127.0.0.1:35360
+[36mINFO[0m[20753] [[38;5;193m3019951357[0m 0ms] inbound/mixed[in-hy2hop]: inbound connection from 127.0.0.1:47028
+[36mINFO[0m[20753] [[38;5;185m2151407785[0m 0ms] inbound/mixed[in-ccsla1-hy2hop]: inbound connection from 127.0.0.1:35902
+[36mINFO[0m[20753] [[38;5;32m3372563472[0m 0ms] inbound/mixed[in-rl-f]: inbound connection from 127.0.0.1:57334
+[36mINFO[0m[20753] [[38;5;192m1446167984[0m 0ms] inbound/mixed[in-ccsla2-hy2hop]: inbound connection from 127.0.0.1:42824
+[36mINFO[0m[20753] [[38;5;229m877795289[0m 0ms] inbound/mixed[in-dublin-hy2hop]: inbound connection from 127.0.0.1:59002
+[36mINFO[0m[20753] [[38;5;173m1598671517[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-b]: inbound connection from 127.0.0.1:34824
+[36mINFO[0m[20753] [[38;5;195m376971443[0m 0ms] inbound/mixed[in-lisa-hy2hop-gemini]: inbound connection from 127.0.0.1:43422
+[36mINFO[0m[20753] [[38;5;182m117156262[0m 0ms] inbound/mixed[in-rl-g]: inbound connection from 127.0.0.1:54942
+[36mINFO[0m[20753] [[38;5;100m561967444[0m 0ms] inbound/mixed[in-01-rl-2]: inbound connection from 127.0.0.1:55176
+[36mINFO[0m[20753] [[38;5;113m2010514017[0m 0ms] inbound/mixed[in-scaleway-rl]: inbound connection from 127.0.0.1:51730
+[36mINFO[0m[20753] [[38;5;86m2438287761[0m 0ms] inbound/mixed[in-01-rl]: inbound connection from 127.0.0.1:57414
+[36mINFO[0m[20753] [[38;5;122m2825694829[0m 0ms] inbound/mixed[in-02-rl-2]: inbound connection from 127.0.0.1:41096
+[36mINFO[0m[20753] [[38;5;46m3939568885[0m 0ms] inbound/mixed[in-rl-d]: inbound connection from 127.0.0.1:40358
+[36mINFO[0m[20753] [[38;5;225m1753483985[0m 0ms] inbound/mixed[in-lisalax-hy2hop-c]: inbound connection from 127.0.0.1:40026
+[36mINFO[0m[20753] [[38;5;225m2822810321[0m 0ms] inbound/mixed[in-lisalax-hy2hop-d]: inbound connection from 127.0.0.1:33642
+[36mINFO[0m[20753] [[38;5;112m3779986528[0m 0ms] inbound/mixed[in-rl-b]: inbound connection from 127.0.0.1:46046
+[36mINFO[0m[20753] [[38;5;43m2655433458[0m 0ms] inbound/mixed[in-dn1-rl]: inbound connection from 127.0.0.1:59928
+[36mINFO[0m[20753] [[38;5;48m683995639[0m 0ms] inbound/mixed[in-rl-c]: inbound connection from 127.0.0.1:51690
+[36mINFO[0m[20753] [[38;5;48m2270081527[0m 0ms] inbound/mixed[in-dn2-rl]: inbound connection from 127.0.0.1:42700
+[36mINFO[0m[20753] [[38;5;39m2782790638[0m 0ms] inbound/mixed[in-la-rl-gemini]: inbound connection from 127.0.0.1:40050
+[36mINFO[0m[20753] [[38;5;191m1815062015[0m 0ms] inbound/mixed[in-02-rl-3]: inbound connection from 127.0.0.1:46312
+[36mINFO[0m[20753] [[38;5;181m224016037[0m 0ms] inbound/mixed[in-03-rl]: inbound connection from 127.0.0.1:40788
+[36mINFO[0m[20753] [[38;5;47m658894838[0m 0ms] inbound/mixed[in-rl-c-gemini]: inbound connection from 127.0.0.1:41114
+[36mINFO[0m[20753] [[38;5;224m613208286[0m 0ms] inbound/mixed[in-dal-rl-gemini]: inbound connection from 127.0.0.1:60582
+[36mINFO[0m[20753] [[38;5;118m3574066801[0m 0ms] inbound/mixed[in-lisasfo-rl-a]: inbound connection from 127.0.0.1:36028
+[36mINFO[0m[20753] [[38;5;193m1740956454[0m 0ms] inbound/mixed[in-dn2-hy2hop]: inbound connection from 127.0.0.1:46648
+[36mINFO[0m[20753] [[38;5;186m4035680682[0m 0ms] inbound/mixed[in-06-rl]: inbound connection from 127.0.0.1:40666
+[31mERROR[0m[0009] [[38;5;123m1674481771[0m 5.0s] connection: open connection to api.country.is:443 using outbound/vless[test-464b0ddc5b6551df]: context canceled
+[31mERROR[0m[0010] [[38;5;181m1668833957[0m 5.0s] connection: open connection to ip-api.com:80 using outbound/vless[test-ef331d01a45719c6]: dial tcp 45.130.147.121:443: i/o timeout
+[31mERROR[0m[0011] [[38;5;147m3062124931[0m 2.82s] connection: open connection to api.country.is:443 using outbound/vless[test-07a0d5b0c570397d]: context deadline exceeded
+[31mERROR[0m[0011] [[38;5;82m1837032002[0m 3.83s] connection: open connection to api.country.is:443 using outbound/vless[test-602748ce51cf3501]: context deadline exceeded
+[31mERROR[0m[0011] [[38;5;72m32421432[0m 1.48s] connection: open connection to api.country.is:443 using outbound/vless[test-ef331d01a45719c6]: dial tcp 45.130.147.121:443: i/o timeout
+2026/12/04 15:16:02 manager.go:1163: [boxmgr] incremental multi-port reconcile completed: added=10 removed=0 total=58
+[36mINFO[0m[20804] [[38;5;48m4294403831[0m 0ms] inbound/mixed[in-rl-d]: inbound connection from 127.0.0.1:50052
+[36mINFO[0m[20804] [[38;5;35m2056143891[0m 0ms] inbound/mixed[in-lisa-rl-gemini]: inbound connection from 127.0.0.1:44220
+[36mINFO[0m[20804] [[38;5;227m955385092[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-a]: inbound connection from 127.0.0.1:58558
+[36mINFO[0m[20804] [[38;5;121m2042984041[0m 0ms] inbound/mixed[in-rl-b-gemini]: inbound connection from 127.0.0.1:38346
+[36mINFO[0m[20804] [[38;5;191m3663602095[0m 0ms] inbound/mixed[in-lisalax-rl-c]: inbound connection from 127.0.0.1:42168
+[36mINFO[0m[20804] [[38;5;189m3191562925[0m 0ms] inbound/mixed[in-lisalax-rl-d]: inbound connection from 127.0.0.1:54204
+[36mINFO[0m[20804] [[38;5;203m3807293371[0m 0ms] inbound/mixed[in-rl-d-gemini]: inbound connection from 127.0.0.1:56794
+[36mINFO[0m[20804] [[38;5;116m315218020[0m 0ms] inbound/mixed[in-rl-e-gemini]: inbound connection from 127.0.0.1:51090
+[36mINFO[0m[20804] [[38;5;140m1309903740[0m 0ms] inbound/mixed[in-hy2hop-3]: inbound connection from 127.0.0.1:59690
+[36mINFO[0m[20804] [[38;5;47m3747227638[0m 0ms] inbound/mixed[in-01-rl-3]: inbound connection from 127.0.0.1:44452
+[36mINFO[0m[20804] [[38;5;33m3679305704[0m 0ms] inbound/mixed[in-07-rl]: inbound connection from 127.0.0.1:42080
+[36mINFO[0m[20804] [[38;5;109m1521691485[0m 0ms] inbound/mixed[in-05-rl-gemini]: inbound connection from 127.0.0.1:46056
+[36mINFO[0m[20804] [[38;5;222m1827318793[0m 0ms] inbound/mixed[in-rl-e]: inbound connection from 127.0.0.1:44736
+[36mINFO[0m[20804] [[38;5;48m1905103351[0m 0ms] inbound/mixed[in-dublin-rl]: inbound connection from 127.0.0.1:40380
+[36mINFO[0m[20804] [[38;5;192m1006294567[0m 0ms] inbound/mixed[in-dn1-hy2hop]: inbound connection from 127.0.0.1:58702
+[36mINFO[0m[20804] [[38;5;95m1237983823[0m 0ms] inbound/mixed[in-hy2hop-2]: inbound connection from 127.0.0.1:44836
+[36mINFO[0m[20804] [[38;5;201m2176590521[0m 0ms] inbound/mixed[in-02-rl]: inbound connection from 127.0.0.1:48592
+[36mINFO[0m[20804] [[38;5;137m1177085049[0m 0ms] inbound/mixed[in-lisasfo-rl-b]: inbound connection from 127.0.0.1:45098
+[36mINFO[0m[20804] [[38;5;140m3894869884[0m 0ms] inbound/mixed[in-rl-a]: inbound connection from 127.0.0.1:44094
+[36mINFO[0m[20804] [[38;5;37m3618066709[0m 0ms] inbound/mixed[in-hy2hop]: inbound connection from 127.0.0.1:40908
+[36mINFO[0m[20804] [[38;5;99m1609345363[0m 0ms] inbound/mixed[in-ccsla1-hy2hop]: inbound connection from 127.0.0.1:36450
+[36mINFO[0m[20804] [[38;5;29m4086206221[0m 0ms] inbound/mixed[in-rl-f]: inbound connection from 127.0.0.1:52812
+[36mINFO[0m[20804] [[38;5;40m914822936[0m 0ms] inbound/mixed[in-ccsla2-hy2hop]: inbound connection from 127.0.0.1:58710
+[36mINFO[0m[20804] [[38;5;48m1766032631[0m 0ms] inbound/mixed[in-dublin-hy2hop]: inbound connection from 127.0.0.1:36560
+[36mINFO[0m[20804] [[38;5;79m1668990271[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-b]: inbound connection from 127.0.0.1:39772
+[36mINFO[0m[20804] [[38;5;80m2690270784[0m 0ms] inbound/mixed[in-lisa-hy2hop-gemini]: inbound connection from 127.0.0.1:41878
+[36mINFO[0m[20804] [[38;5;221m4240114637[0m 0ms] inbound/mixed[in-rl-g]: inbound connection from 127.0.0.1:43650
+[36mINFO[0m[20804] [[38;5;41m653740528[0m 0ms] inbound/mixed[in-01-rl-2]: inbound connection from 127.0.0.1:46758
+[36mINFO[0m[20804] [[38;5;42m1734416410[0m 0ms] inbound/mixed[in-scaleway-rl]: inbound connection from 127.0.0.1:50454
+[36mINFO[0m[20804] [[38;5;224m58201095[0m 0ms] inbound/mixed[in-01-rl]: inbound connection from 127.0.0.1:46728
+[36mINFO[0m[20804] [[38;5;42m2331611633[0m 0ms] inbound/mixed[in-02-rl-2]: inbound connection from 127.0.0.1:40564
+[36mINFO[0m[20804] [[38;5;50m3275272697[0m 0ms] inbound/mixed[in-lisalax-hy2hop-c]: inbound connection from 127.0.0.1:44668
+[36mINFO[0m[20804] [[38;5;149m4046248837[0m 0ms] inbound/mixed[in-lisalax-hy2hop-d]: inbound connection from 127.0.0.1:40944
+[36mINFO[0m[20804] [[38;5;29m1662823652[0m 0ms] inbound/mixed[in-rl-b]: inbound connection from 127.0.0.1:60602
+[36mINFO[0m[20804] [[38;5;152m2838375048[0m 0ms] inbound/mixed[in-dn1-rl]: inbound connection from 127.0.0.1:35972
+[36mINFO[0m[20804] [[38;5;134m3136520822[0m 0ms] inbound/mixed[in-rl-c]: inbound connection from 127.0.0.1:45090
+[36mINFO[0m[20804] [[38;5;191m3387985839[0m 0ms] inbound/mixed[in-dn2-rl]: inbound connection from 127.0.0.1:36618
+[36mINFO[0m[20804] [[38;5;82m1599471938[0m 0ms] inbound/mixed[in-la-rl-gemini]: inbound connection from 127.0.0.1:49246
+[36mINFO[0m[20804] [[38;5;39m1313744919[0m 0ms] inbound/mixed[in-02-rl-3]: inbound connection from 127.0.0.1:49592
+[36mINFO[0m[20804] [[38;5;185m1773856425[0m 0ms] inbound/mixed[in-03-rl]: inbound connection from 127.0.0.1:37842
+[36mINFO[0m[20804] [[38;5;158m1096222350[0m 0ms] inbound/mixed[in-rl-c-gemini]: inbound connection from 127.0.0.1:34602
+[36mINFO[0m[20804] [[38;5;95m3321841487[0m 0ms] inbound/mixed[in-dal-rl-gemini]: inbound connection from 127.0.0.1:37526
+[36mINFO[0m[20804] [[38;5;40m1827058712[0m 0ms] inbound/mixed[in-lisasfo-rl-a]: inbound connection from 127.0.0.1:39112
+[36mINFO[0m[20804] [[38;5;50m2891730425[0m 0ms] inbound/mixed[in-dn2-hy2hop]: inbound connection from 127.0.0.1:32918
+[36mINFO[0m[20804] [[38;5;229m78581977[0m 0ms] inbound/mixed[in-06-rl]: inbound connection from 127.0.0.1:53588
+[36mINFO[0m[20931] [[38;5;224m2038482183[0m 0ms] inbound/mixed[in-la-rl-gemini]: inbound connection from 127.0.0.1:36912
+[36mINFO[0m[20931] [[38;5;224m2038482183[0m 0ms] inbound/mixed[in-la-rl-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20931] [[38;5;224m2038482183[0m 0ms] outbound/vless[la-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;224m2038482183[0m 117ms] outbound/vless[la-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;194m1037777330[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-b]: inbound connection from 127.0.0.1:49422
+[36mINFO[0m[20932] [[38;5;194m1037777330[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-b]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;194m1037777330[0m 0ms] outbound/hysteria2[lisasfo-hy2hop-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;135m1731279223[0m 0ms] inbound/mixed[in-ccsla2-hy2hop]: inbound connection from 127.0.0.1:40710
+[36mINFO[0m[20932] [[38;5;135m1731279223[0m 0ms] inbound/mixed[in-ccsla2-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;135m1731279223[0m 0ms] outbound/hysteria2[ccsla2-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;51m2114869428[0m 0ms] inbound/mixed[in-rl-f]: inbound connection from 127.0.0.1:36574
+[36mINFO[0m[20932] [[38;5;51m2114869428[0m 0ms] inbound/mixed[in-rl-f]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;51m2114869428[0m 0ms] outbound/vless[rl-f]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;169m1935733401[0m 0ms] inbound/mixed[in-lisalax-rl-d]: inbound connection from 127.0.0.1:40244
+[36mINFO[0m[20932] [[38;5;169m1935733401[0m 0ms] inbound/mixed[in-lisalax-rl-d]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;169m1935733401[0m 0ms] outbound/vless[lisalax-rl-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;42m3548494577[0m 0ms] inbound/mixed[in-lisa-hy2hop-gemini]: inbound connection from 127.0.0.1:36166
+[36mINFO[0m[20932] [[38;5;42m3548494577[0m 0ms] inbound/mixed[in-lisa-hy2hop-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;42m3548494577[0m 0ms] outbound/hysteria2[lisa-hy2hop-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;169m1935733401[0m 60ms] outbound/vless[lisalax-rl-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;228m1314230531[0m 0ms] inbound/mixed[in-dn2-rl]: inbound connection from 127.0.0.1:60072
+[36mINFO[0m[20932] [[38;5;228m1314230531[0m 12ms] inbound/mixed[in-dn2-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;228m1314230531[0m 12ms] outbound/vless[dn2-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;68m1148250164[0m 0ms] inbound/mixed[in-07-rl]: inbound connection from 127.0.0.1:42680
+[36mINFO[0m[20932] [[38;5;68m1148250164[0m 0ms] inbound/mixed[in-07-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;68m1148250164[0m 0ms] outbound/vless[07-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;72m1450573624[0m 0ms] inbound/mixed[in-dal-rl-gemini]: inbound connection from 127.0.0.1:54576
+[36mINFO[0m[20932] [[38;5;72m1450573624[0m 0ms] inbound/mixed[in-dal-rl-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;72m1450573624[0m 0ms] outbound/vless[dal-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;68m1148250164[0m 43ms] outbound/vless[07-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;40m2112932079[0m 0ms] inbound/mixed[in-lisalax-hy2hop-d]: inbound connection from 127.0.0.1:46350
+[36mINFO[0m[20932] [[38;5;40m2112932079[0m 0ms] inbound/mixed[in-lisalax-hy2hop-d]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;40m2112932079[0m 0ms] outbound/hysteria2[lisalax-hy2hop-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;51m2114869428[0m 364ms] outbound/vless[rl-f]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;72m1450573624[0m 96ms] outbound/vless[dal-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;212m2690193604[0m 0ms] inbound/mixed[in-01-rl-2]: inbound connection from 127.0.0.1:58198
+[36mINFO[0m[20932] [[38;5;212m2690193604[0m 0ms] inbound/mixed[in-01-rl-2]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;212m2690193604[0m 0ms] outbound/vless[01-rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;228m1314230531[0m 235ms] outbound/vless[dn2-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;105m3816365913[0m 0ms] inbound/mixed[in-lisa-rl-gemini]: inbound connection from 127.0.0.1:56012
+[36mINFO[0m[20932] [[38;5;105m3816365913[0m 0ms] inbound/mixed[in-lisa-rl-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;105m3816365913[0m 0ms] outbound/vless[lisa-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;212m2690193604[0m 37ms] outbound/vless[01-rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;198m856869302[0m 0ms] inbound/mixed[in-rl-b]: inbound connection from 127.0.0.1:40642
+[36mINFO[0m[20932] [[38;5;198m856869302[0m 0ms] inbound/mixed[in-rl-b]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;198m856869302[0m 0ms] outbound/vless[rl-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;31m389791462[0m 0ms] inbound/mixed[in-lisalax-hy2hop-c]: inbound connection from 127.0.0.1:57094
+[36mINFO[0m[20932] [[38;5;31m389791462[0m 0ms] inbound/mixed[in-lisalax-hy2hop-c]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;31m389791462[0m 0ms] outbound/hysteria2[lisalax-hy2hop-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;156m2313802380[0m 0ms] inbound/mixed[in-dublin-rl]: inbound connection from 127.0.0.1:50382
+[36mINFO[0m[20932] [[38;5;156m2313802380[0m 0ms] inbound/mixed[in-dublin-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;156m2313802380[0m 0ms] outbound/vless[dublin-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;229m853425922[0m 0ms] inbound/mixed[in-lisalax-rl-c]: inbound connection from 127.0.0.1:55082
+[36mINFO[0m[20932] [[38;5;229m853425922[0m 0ms] inbound/mixed[in-lisalax-rl-c]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;229m853425922[0m 0ms] outbound/vless[lisalax-rl-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;229m853425922[0m 38ms] outbound/vless[lisalax-rl-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;122m519573869[0m 0ms] inbound/mixed[in-rl-d]: inbound connection from 127.0.0.1:49870
+[36mINFO[0m[20932] [[38;5;122m519573869[0m 0ms] inbound/mixed[in-rl-d]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;122m519573869[0m 0ms] outbound/vless[rl-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;113m2979728225[0m 0ms] inbound/mixed[in-dublin-hy2hop]: inbound connection from 127.0.0.1:59718
+[36mINFO[0m[20932] [[38;5;113m2979728225[0m 0ms] inbound/mixed[in-dublin-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20932] [[38;5;113m2979728225[0m 0ms] outbound/hysteria2[dublin-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;198m856869302[0m 340ms] outbound/vless[rl-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;73m3075326521[0m 0ms] inbound/mixed[in-02-rl-3]: inbound connection from 127.0.0.1:33602
+[36mINFO[0m[20933] [[38;5;73m3075326521[0m 0ms] inbound/mixed[in-02-rl-3]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;73m3075326521[0m 0ms] outbound/vless[02-rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;105m3816365913[0m 446ms] outbound/vless[lisa-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;73m3075326521[0m 48ms] outbound/vless[02-rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;121m4032975982[0m 0ms] inbound/mixed[in-rl-e-gemini]: inbound connection from 127.0.0.1:48504
+[36mINFO[0m[20933] [[38;5;121m4032975982[0m 0ms] inbound/mixed[in-rl-e-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;121m4032975982[0m 0ms] outbound/vless[rl-e-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;214m4187804102[0m 0ms] inbound/mixed[in-dn2-hy2hop]: inbound connection from 127.0.0.1:39928
+[36mINFO[0m[20933] [[38;5;214m4187804102[0m 0ms] inbound/mixed[in-dn2-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;214m4187804102[0m 0ms] outbound/hysteria2[dn2-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;156m2313802380[0m 451ms] outbound/vless[dublin-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;209m1372428993[0m 0ms] inbound/mixed[in-hy2hop]: inbound connection from 127.0.0.1:42348
+[36mINFO[0m[20933] [[38;5;209m1372428993[0m 0ms] inbound/mixed[in-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;209m1372428993[0m 0ms] outbound/hysteria2[hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;121m4032975982[0m 67ms] outbound/vless[rl-e-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;122m519573869[0m 350ms] outbound/vless[rl-d]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;189m914858026[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-a]: inbound connection from 127.0.0.1:42462
+[36mINFO[0m[20933] [[38;5;189m914858026[0m 0ms] inbound/mixed[in-lisasfo-hy2hop-a]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;189m914858026[0m 0ms] outbound/hysteria2[lisasfo-hy2hop-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;225m3988548614[0m 0ms] inbound/mixed[in-hy2hop-2]: inbound connection from 127.0.0.1:46012
+[36mINFO[0m[20933] [[38;5;225m3988548614[0m 0ms] inbound/mixed[in-hy2hop-2]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;225m3988548614[0m 0ms] outbound/hysteria2[hy2hop-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;205m3834233533[0m 0ms] inbound/mixed[in-05-rl-gemini]: inbound connection from 127.0.0.1:35104
+[36mINFO[0m[20933] [[38;5;205m3834233533[0m 0ms] inbound/mixed[in-05-rl-gemini]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;205m3834233533[0m 0ms] outbound/vless[05-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;34m2669767145[0m 0ms] inbound/mixed[in-dn1-hy2hop]: inbound connection from 127.0.0.1:56816
+[36mINFO[0m[20933] [[38;5;34m2669767145[0m 0ms] inbound/mixed[in-dn1-hy2hop]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;34m2669767145[0m 0ms] outbound/hysteria2[dn1-hy2hop]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;205m3834233533[0m 37ms] outbound/vless[05-rl-gemini]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;173m870782877[0m 0ms] inbound/mixed[in-hy2hop-3]: inbound connection from 127.0.0.1:48506
+[36mINFO[0m[20933] [[38;5;173m870782877[0m 0ms] inbound/mixed[in-hy2hop-3]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;173m870782877[0m 0ms] outbound/hysteria2[hy2hop-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;69m1762085685[0m 0ms] inbound/mixed[in-rl-a]: inbound connection from 127.0.0.1:54262
+[36mINFO[0m[20933] [[38;5;69m1762085685[0m 0ms] inbound/mixed[in-rl-a]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;69m1762085685[0m 0ms] outbound/vless[rl-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;191m655519151[0m 0ms] inbound/mixed[in-lisasfo-rl-a]: inbound connection from 127.0.0.1:45370
+[36mINFO[0m[20933] [[38;5;191m655519151[0m 0ms] inbound/mixed[in-lisasfo-rl-a]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20933] [[38;5;191m655519151[0m 0ms] outbound/vless[lisasfo-rl-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;228m584139482[0m 0ms] inbound/mixed[in-rl-c]: inbound connection from 127.0.0.1:52578
+[36mINFO[0m[20934] [[38;5;228m584139482[0m 0ms] inbound/mixed[in-rl-c]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;228m584139482[0m 0ms] outbound/vless[rl-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;191m655519151[0m 189ms] outbound/vless[lisasfo-rl-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;42m3448181489[0m 0ms] inbound/mixed[in-rl-g]: inbound connection from 127.0.0.1:42496
+[36mINFO[0m[20934] [[38;5;42m3448181489[0m 0ms] inbound/mixed[in-rl-g]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;42m3448181489[0m 0ms] outbound/vless[rl-g]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;123m2293002859[0m 0ms] inbound/mixed[in-rl-e]: inbound connection from 127.0.0.1:38908
+[36mINFO[0m[20934] [[38;5;123m2293002859[0m 0ms] inbound/mixed[in-rl-e]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;123m2293002859[0m 0ms] outbound/vless[rl-e]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;123m4144082283[0m 0ms] inbound/mixed[in-scaleway-rl]: inbound connection from 127.0.0.1:51686
+[36mINFO[0m[20934] [[38;5;123m4144082283[0m 0ms] inbound/mixed[in-scaleway-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;123m4144082283[0m 0ms] outbound/vless[scaleway-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;205m2918033853[0m 0ms] inbound/mixed[in-06-rl]: inbound connection from 127.0.0.1:38772
+[36mINFO[0m[20934] [[38;5;205m2918033853[0m 0ms] inbound/mixed[in-06-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;205m2918033853[0m 0ms] outbound/vless[06-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;69m1762085685[0m 353ms] outbound/vless[rl-a]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;205m2918033853[0m 89ms] outbound/vless[06-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;228m584139482[0m 358ms] outbound/vless[rl-c]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;83m3503372692[0m 0ms] inbound/mixed[in-01-rl-3]: inbound connection from 127.0.0.1:43568
+[36mINFO[0m[20934] [[38;5;83m3503372692[0m 0ms] inbound/mixed[in-01-rl-3]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;83m3503372692[0m 0ms] outbound/vless[01-rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;202m4016430778[0m 0ms] inbound/mixed[in-01-rl]: inbound connection from 127.0.0.1:52836
+[36mINFO[0m[20934] [[38;5;202m4016430778[0m 0ms] inbound/mixed[in-01-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;202m4016430778[0m 0ms] outbound/vless[01-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;42m3448181489[0m 341ms] outbound/vless[rl-g]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;123m2293002859[0m 351ms] outbound/vless[rl-e]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20934] [[38;5;202m4016430778[0m 534ms] outbound/vless[01-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20935] [[38;5;123m4144082283[0m 1.9s] outbound/vless[scaleway-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20935] [[38;5;43m2055145499[0m 0ms] inbound/mixed[in-dn1-rl]: inbound connection from 127.0.0.1:47808
+[36mINFO[0m[20935] [[38;5;43m2055145499[0m 0ms] inbound/mixed[in-dn1-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20935] [[38;5;43m2055145499[0m 0ms] outbound/vless[dn1-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20935] [[38;5;43m2055145499[0m 370ms] outbound/vless[dn1-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20936] [[38;5;156m1287583819[0m 0ms] inbound/mixed[in-02-rl-2]: inbound connection from 127.0.0.1:57490
+[36mINFO[0m[20936] [[38;5;156m1287583819[0m 0ms] inbound/mixed[in-02-rl-2]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20936] [[38;5;156m1287583819[0m 0ms] outbound/vless[02-rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20936] [[38;5;83m3503372692[0m 2.8s] outbound/vless[01-rl-3]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20939] [[38;5;156m1287583819[0m 3.63s] outbound/vless[02-rl-2]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20942] [[38;5;50m432410402[0m 0ms] inbound/mixed[in-03-rl]: inbound connection from 127.0.0.1:53024
+[36mINFO[0m[20942] [[38;5;50m432410402[0m 0ms] inbound/mixed[in-03-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20942] [[38;5;50m432410402[0m 0ms] outbound/vless[03-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20942] [[38;5;153m2799739273[0m 0ms] inbound/mixed[in-lisasfo-rl-b]: inbound connection from 127.0.0.1:51050
+[36mINFO[0m[20942] [[38;5;153m2799739273[0m 0ms] inbound/mixed[in-lisasfo-rl-b]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20942] [[38;5;153m2799739273[0m 0ms] outbound/vless[lisasfo-rl-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20942] [[38;5;153m2799739273[0m 35ms] outbound/vless[lisasfo-rl-b]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20943] [[38;5;50m432410402[0m 698ms] outbound/vless[03-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20944] [[38;5;152m79777160[0m 0ms] inbound/mixed[in-02-rl]: inbound connection from 127.0.0.1:42370
+[36mINFO[0m[20944] [[38;5;152m79777160[0m 0ms] inbound/mixed[in-02-rl]: inbound connection to www.gstatic.com:443
+[36mINFO[0m[20944] [[38;5;152m79777160[0m 0ms] outbound/vless[02-rl]: outbound connection to www.gstatic.com:443
+[36mINFO[0m[20945] [[38;5;152m79777160[0m 865ms] outbound/vless[02-rl]: outbound connection to www.gstatic.com:443
+[31mERROR[0m[0011] [[38;5;175m3531461023[0m 3.53s] connection: open connection to api.country.is:443 using outbound/vless[test-ef331d01a45719c6]: context deadline exceeded
+[31mERROR[0m[0011] [[38;5;165m2702336405[0m 1.48s] connection: open connection to api.country.is:443 using outbound/vless[test-1ac9405bc1e0098c]: context deadline exceeded
+2026/12/04 15:18:52 manager.go:1163: [boxmgr] incremental multi-port reconcile completed: added=51 removed=57 total=52
+[31mERROR[0m[0011] [[38;5;134m3220630646[0m 8.83s] connection: connection upload handshake: io: read/write on closed pipe
+[31mERROR[0m[0015] [[38;5;214m2939312070[0m 10.29s] connection: connection upload handshake: io: read/write on closed pipe
+2026/12/04 15:20:16 manager.go:1163: [boxmgr] incremental multi-port reconcile completed: added=27 removed=0 total=79
+2026/12/04 15:20:48 manager.go:1163: [boxmgr] incremental multi-port reconcile completed: added=1 removed=1 total=79
+[31mERROR[0m[0001] [[38;5;207m893778367[0m 1.75s] connection: open connection to ipinfo.io:443 using outbound/vless[test-ef331d01a45719c6]: read tcp 10.0.0.157:45832->45.130.147.121:443: read: connection reset by peer
+[31mERROR[0m[0011] [[38;5;42m1194400538[0m 1.76s] connection: open connection to api.country.is:443 using outbound/vless[test-1818a2cf5c5832cf]: context deadline exceeded
+[31mERROR[0m[0011] [[38;5;131m2774108275[0m 1.46s] connection: open connection to api.country.is:443 using outbound/vless[test-04d6e4d33b02b679]: context deadline exceeded
+[31mERROR[0m[0011] [[38;5;158m3446279822[0m 3.47s] connection: open connection to api.country.is:443 using outbound/vless[test-1ac9405bc1e0098c]: context deadline exceeded
+[31mERROR[0m[0011] [[38;5;84m4148842643[0m 4.71s] connection: open connection to api.country.is:443 using outbound/vless[test-ef331d01a45719c6]: context deadline exceeded
+[31mERROR[0m[0011] [[38;5;203m3626848699[0m 11.48s] connection: open connection to ipinfo.io:443 using outbound/hysteria2[test-de4fd215688345e3]: context deadline exceeded
+[31mERROR[0m[0011] [[38;5;158m2629193033[0m 6.48s] connection: open connection to ip-api.com:80 using outbound/hysteria2[test-de4fd215688345e3]: dial udp 107.175.59.147:60082: i/o timeout
+[31mERROR[0m[0011] [[38;5;181m710096037[0m 1.48s] connection: open connection to api.country.is:443 using outbound/hysteria2[test-de4fd215688345e3]: dial udp 107.175.59.147:53753: i/o timeout
+2026/12/04 15:21:10 manager.go:1163: [boxmgr] incremental multi-port reconcile completed: added=27 removed=27 total=79
+[31mERROR[0m[0014] [[38;5;179m2021551011[0m 12.47s] connection: open connection to ip-api.com:80 using outbound/vless[test-ef331d01a45719c6]: EOF
+[31mERROR[0m[0015] [[38;5;133m190585717[0m 11.97s] connection: connection upload handshake: io: read/write on closed pipe
+2026/12/04 15:23:20 manager.go:1163: [boxmgr] incremental multi-port reconcile completed: added=78 removed=78 total=79

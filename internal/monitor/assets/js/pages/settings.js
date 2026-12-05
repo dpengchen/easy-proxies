@@ -179,6 +179,23 @@ function renderSettings(){
         </div>
       </section>
 
+      <section class="settings-section" data-settings-column="left">
+        <div class="settings-section-head">
+          <h2>管理账号安全</h2>
+          <span class="pill green">${esc(S.username||management.username||'admin')}</span>
+        </div>
+        <div class="settings-section-body">
+          <div class="settings-form">
+            <div class="field"><label for="secUsername">管理员账号</label><input id="secUsername" type="text" autocomplete="username" maxlength="64" value="${esc(S.username||management.username||'')}"></div>
+            <div class="field"><label for="secCurrentPassword">当前密码</label><input id="secCurrentPassword" type="password" autocomplete="current-password" placeholder="输入当前密码以验证身份"></div>
+            <div class="field"><label for="secNewPassword">新密码</label><input id="secNewPassword" type="password" autocomplete="new-password" minlength="6" maxlength="72" placeholder="不修改密码请留空（至少 6 位）"></div>
+            <div class="field"><label for="secConfirmPassword">确认新密码</label><input id="secConfirmPassword" type="password" autocomplete="new-password" minlength="6" maxlength="72" placeholder="再次输入新密码"></div>
+          </div>
+          <div id="secAuthStatus" class="inline-status" aria-live="polite"></div>
+          <div class="settings-actions"><button class="btn primary" id="secSaveButton" type="button" onclick="saveManagementCredentials()">保存管理账号与密码</button></div>
+        </div>
+      </section>
+
       <section class="settings-section" data-settings-column="right">
         <div class="settings-section-head">
           <h2>节点池策略</h2>
@@ -374,7 +391,7 @@ function allowedProbeTarget(value){
   return allowed.includes(String(value||'').trim())?String(value).trim():allowed[0];
 }
 async function saveSettings(){
-  const current=S.settings||{},currentListener=current.listener||{},currentMulti=current.multi_port||{},currentMgmt=current.management||{},currentGeo=current.geoip||{};
+  const current=S.settings||{},currentListener=current.listener||{},currentGeo=current.geoip||{};
   const body={
     mode:qs('#setMode').value,
     external_ip:qs('#setExternal').value.trim(),
@@ -383,7 +400,7 @@ async function saveSettings(){
     listener:{address:qs('#setListenAddr').value.trim(),port:Number(qs('#setListenPort').value)||0,username:currentListener.username||'',password:currentListener.password||''},
     multi_port:{address:qs('#setMultiAddr').value.trim(),base_port:Number(qs('#setMultiPort').value)||0,username:qs('#setMultiUser').value,password:qs('#setMultiPass').value},
     pool:{mode:qs('#setPoolMode').value.trim()||'rotate',failure_threshold:Number(qs('#setFail').value)||2,blacklist_duration:secondsDuration(qs('#setBlacklist').value,600),rotation_interval:secondsDuration(qs('#setRotateInterval').value,120)},
-    management:{listen:qs('#setMgmtListen').value.trim(),password:currentMgmt.password||''},
+    management:{listen:qs('#setMgmtListen').value.trim()},
     geoip:{
       enabled:!!currentGeo.enabled,
       database_path:currentGeo.database_path||'',
@@ -445,4 +462,42 @@ async function saveAutoRefresh(){
   if(!verificationPolicyValid(policy))return;
   const body=subscriptionConfigPayload({enabled:qs('#subEnabled').checked,interval:subscriptionInterval(),refresh:false});
   try{S.subConfig=await api('/api/subscription/config',{method:'PUT',body:JSON.stringify(body)});toast('订阅自动刷新设置已保存');renderSettings()}catch(err){toast(err.message,'err')}
+}
+function setSecurityStatus(msg,type=''){
+  const host=qs('#secAuthStatus');if(!host)return;
+  host.textContent=msg||'';
+  host.className='inline-status '+(type||'');
+}
+async function saveManagementCredentials(){
+  const currentPassword=qs('#secCurrentPassword')?.value||'';
+  const newUsername=qs('#secUsername')?.value.trim()||'';
+  const newPassword=qs('#secNewPassword')?.value||'';
+  const confirmPassword=qs('#secConfirmPassword')?.value||'';
+  const currentUsername=S.username||S.settings?.management?.username||'';
+  if(!currentPassword){setSecurityStatus('请输入当前密码','bad');return}
+  if(!newUsername){setSecurityStatus('管理员账号不能为空','bad');return}
+  if(!newPassword&&newUsername===currentUsername){setSecurityStatus('未检测到账号或密码变更','bad');return}
+  if(newPassword){
+    if(newPassword.length<6){setSecurityStatus('新密码长度至少为 6 位','bad');return}
+    if(newPassword!==confirmPassword){setSecurityStatus('两次输入的新密码不一致','bad');return}
+  }
+  const btn=qs('#secSaveButton');if(btn)btn.disabled=true;
+  setSecurityStatus('正在更新管理员凭证...');
+  try{
+    const res=await api('/api/auth/credentials',{
+      method:'PUT',
+      body:JSON.stringify({
+        current_password:currentPassword,
+        new_username:newUsername,
+        new_password:newPassword,
+        confirm_password:confirmPassword
+      })
+    });
+    toast(res.message||'管理员账号密码已更新，请重新登录');
+    enterAuthGate('login','管理员账号密码已更新，请使用新凭证重新登录',res.username||newUsername,true);
+  }catch(err){
+    setSecurityStatus(err.message,'bad');
+  }finally{
+    if(btn)btn.disabled=false;
+  }
 }

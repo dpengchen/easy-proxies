@@ -321,3 +321,73 @@ func TestBackupFileNameUsesTimestampAndAcceptsLegacyNames(t *testing.T) {
 		}
 	}
 }
+
+func TestBackupExcludesAndRestorePreservesManagementCredentials(t *testing.T) {
+	service, cfg, _, runtime, _ := testService(t)
+	hash, err := config.HashManagementPassword("initialpass")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg.Management.Username = "owner"
+	cfg.Management.Password = ""
+	cfg.Management.PasswordHash = hash
+	if err := cfg.SaveSettings(); err != nil {
+		t.Fatal(err)
+	}
+
+	archive, _, err := service.Create()
+	if err != nil {
+		t.Fatal(err)
+	}
+	zr, err := zip.NewReader(bytes.NewReader(archive), int64(len(archive)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range zr.File {
+		if f.Name != "config.yaml" {
+			continue
+		}
+		rc, err := f.Open()
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := io.ReadAll(rc)
+		_ = rc.Close()
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := string(raw)
+		if strings.Contains(text, "owner") || strings.Contains(text, hash) {
+			t.Fatalf("backup archive leaked management credentials:\n%s", text)
+		}
+	}
+
+	// Update current instance credentials before restoring the backup.
+	newHash, err := config.HashManagementPassword("currentpass")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg.Management.Username = "newadmin"
+	cfg.Management.PasswordHash = newHash
+	if err := cfg.SaveSettings(); err != nil {
+		t.Fatal(err)
+	}
+
+	result, err := service.Restore(context.Background(), archive)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.RestartRequired {
+		t.Fatalf("expected RestartRequired=false when management listen/log unchanged")
+	}
+	if runtime.cfg.Management.Username != "newadmin" || runtime.cfg.Management.PasswordHash != newHash {
+		t.Fatalf("restore overwrote current management credentials: %+v", runtime.cfg.Management)
+	}
+	reloaded, err := config.Load(cfg.FilePath())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if reloaded.Management.Username != "newadmin" || reloaded.Management.PasswordHash != newHash {
+		t.Fatalf("persisted config after restore lost credentials: %+v", reloaded.Management)
+	}
+}

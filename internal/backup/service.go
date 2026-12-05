@@ -241,6 +241,10 @@ func (s *Service) Restore(ctx context.Context, archive []byte) (RestoreResult, e
 	}
 	oldCfg := currentCfg
 	oldStore := s.store.BackupSnapshot()
+	// Restoring a backup never overwrites or wipes the current instance's admin credentials.
+	restoredCfg.Management.Username = oldCfg.Management.Username
+	restoredCfg.Management.Password = oldCfg.Management.Password
+	restoredCfg.Management.PasswordHash = oldCfg.Management.PasswordHash
 	oldFile, err := os.ReadFile(oldCfg.FilePath())
 	if err != nil {
 		return RestoreResult{}, fmt.Errorf("读取当前配置失败: %w", err)
@@ -564,6 +568,5 @@ func remotePath(folder, name string) string {
 
 func restartRequired(oldCfg, newCfg *config.Config) bool {
 	return oldCfg.Management.Listen != newCfg.Management.Listen ||
-		oldCfg.Management.Password != newCfg.Management.Password ||
 		oldCfg.Log != newCfg.Log
 }

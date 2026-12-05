@@ -158,11 +158,34 @@
 .format-choice strong{display:block}
 .format-choice span{display:block;margin-top:4px;color:var(--muted);font-size:12px}
 
-/* Login */
-.auth-dialog{width:min(380px,100%);padding:28px;display:grid;gap:16px}
-.auth-dialog .logo{width:44px;height:44px}
-.auth-dialog h2{margin:0;font-size:18px}
-.auth-dialog p.muted{margin-top:-10px}
+/* Login & Auth Gate */
+body.auth-locked #app{display:none}
+body:not(.auth-locked) #authScreen{display:none}
+.auth-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.auth-card{
+  width:min(410px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-pop);padding:30px 28px;animation:pop .24s var(--ease) both;
+}
+.auth-loading{display:grid;justify-items:center;gap:10px;padding:18px 0;text-align:center}
+.auth-loading .logo{width:46px;height:46px}
+.auth-loading strong{font-size:17px}
+.auth-form{display:grid;gap:16px}
+.auth-form[hidden],.auth-loading[hidden],.user-pill[hidden]{display:none}
+.auth-head{display:flex;align-items:flex-start;gap:14px}
+.auth-head .logo{width:44px;height:44px;flex:none}
+.auth-head h2{margin:0;font-size:18px;line-height:1.3}
+.auth-head p{margin-top:4px;font-size:13px;line-height:1.5}
+.auth-form .status{min-height:18px;font-size:13px}
+.auth-form .status:not(:empty){color:var(--red-deep)}
+.auth-form .status.ok:not(:empty){color:var(--green-deep)}
+.user-pill{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid var(--line);
+  border-radius:var(--radius-pill);background:var(--surface);color:var(--text-2);font-size:12.5px;font-weight:600;
+  max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.user-pill .icon{width:14px;height:14px;color:var(--blue)}
 
 /* Toasts */
 .toast-wrap{position:fixed;right:20px;top:72px;z-index:40;display:grid;gap:8px;pointer-events:none}
@@ -188,4 +211,3 @@ details>summary{cursor:pointer}
 .section-summary::after{content:"";width:8px;height:8px;margin-left:auto;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);transition:transform .2s var(--ease)}
 details[open]>.section-summary::after{transform:rotate(-135deg)}
 .section-summary span{color:var(--muted);font-size:13px;font-weight:500}
-.auth-dialog .status:not(:empty){color:var(--red-deep)}
